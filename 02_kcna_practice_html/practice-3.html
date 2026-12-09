@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KCNA 模擬問題 03</title>
+<style>
+:root{color-scheme:light;--paper:#f5f5ef;--ink:#132c26;--muted:#496059;--line:#d6ded5;--accent:#135844;--mint:#e3f2e6;--white:#fffefa;font-family:system-ui,-apple-system,"Segoe UI","Yu Gothic UI","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);scroll-padding-top:7rem}
+*{box-sizing:border-box}
+html[data-lang=ja] span[lang]:not([lang=ja]),html[data-lang=zh-CN] span[lang]:not([lang=zh-CN]),html[data-lang=en] span[lang]:not([lang=en]){display:none}
+body{margin:0;line-height:1.62}
+a{color:var(--accent);text-underline-offset:.19em}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #237a64;outline-offset:4px}
+.hero{background:#15382e;color:#f4fcf2;padding:clamp(1.7rem,5vw,4rem) max(1rem,calc((100% - 56rem)/2))}
+.hero h1{font-size:clamp(1.7rem,4.7vw,3.15rem);line-height:1.19;margin:.35rem 0 .55rem;letter-spacing:-.03em}
+.hero p{margin:0;color:#dbebdf}
+.eyebrow,.index,.letter{font-family:ui-monospace,Consolas,monospace;font-weight:700}
+.eyebrow{letter-spacing:.15em;color:#bbdfc4}
+.toolbar{position:sticky;top:0;z-index:1;background:var(--white);border-bottom:1px solid var(--line);box-shadow:0 2px 10px #142e2610}
+.tools{max-width:58rem;margin:auto;padding:.65rem 1rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.55rem}
+.languages{display:flex;gap:.25rem}
+button,select{border:1px solid var(--line);background:var(--white);border-radius:.45rem;padding:.36rem .6rem;cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+.jump{display:flex;align-items:center;gap:.48rem}
+main{max-width:58rem;padding:1.1rem 1rem 3rem;margin:auto}
+article{background:var(--white);border:1px solid var(--line);border-radius:.75rem;margin-bottom:1rem;padding:clamp(.85rem,2.7vw,1.6rem);overflow-wrap:anywhere}
+article:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--mint)}
+.question{display:grid;grid-template-columns:auto 1fr;gap:.78rem;align-items:start}
+.index,.letter{display:grid;place-items:center;align-self:start;border-radius:.32rem}
+.index{background:var(--mint);color:var(--accent);width:2.35rem;height:2.15rem}
+.source-tag{display:block;font-size:.76rem;font-weight:500;color:var(--muted);margin-top:.25rem}
+h2{font-size:clamp(1rem,2.5vw,1.26rem);line-height:1.54;margin:0}
+ol{list-style:none;padding:0;margin:.9rem 0}
+li{display:grid;grid-template-columns:1.8rem 1fr;gap:.58rem;padding:.4rem .5rem}
+.choices li+li{border-top:1px solid #e9eee8}
+.letter{background:#edf1ec;color:var(--muted);height:1.75rem;font-size:.9rem}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;color:var(--accent);font-weight:700;padding:.7rem .1rem .05rem}
+.solution{padding:.45rem 0 0}
+.answer,.note{border-radius:.42rem;padding:.58rem .72rem;margin:.45rem 0;background:var(--mint)}
+.answer{display:flex;flex-wrap:wrap;gap:.45rem .85rem}
+.note{background:#f9f1d8}
+.correct .letter{background:var(--accent);color:white}
+.missing{color:var(--muted);font-style:italic}
+.refs{color:var(--muted);font-size:.91rem;margin:.3rem .5rem}
+footer{text-align:center;color:var(--muted);padding:0 1rem 2rem}
+.sets{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.sets [aria-current=page]{font-weight:700;color:var(--ink)}
+@media(max-width:380px){:root{scroll-padding-top:9rem}}
+@media print{.toolbar,footer{display:none}article{break-inside:avoid}.hero{padding:1rem;color:black;background:white}.hero p,.eyebrow{color:black}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="eyebrow">KUBERNETES &amp; CLOUD NATIVE</div>
+  <h1><span lang="ja">KCNA 模擬問題 03</span><span lang="zh-CN">KCNA 模拟练习 03</span><span lang="en">KCNA Practice 03</span></h1>
+  <p><span lang="ja">全64問。解答は各問題の下から確認できます。</span><span lang="zh-CN">共 64 题。每题下方可展开答案与解析。</span><span lang="en">64 questions. Reveal the answer and explanations below each question.</span></p>
+</header>
+<div class="toolbar">
+  <div class="tools">
+    <div class="languages">
+      <button type="button" lang="ja" data-language="ja" aria-pressed="true">日本語</button>
+      <button type="button" lang="zh-CN" data-language="zh-CN" aria-pressed="false">简体中文</button>
+      <button type="button" lang="en" data-language="en" aria-pressed="false">English</button>
+    </div>
+    <label class="jump" for="jump"><span lang="ja">問題へ移動</span><span lang="zh-CN">跳到题目</span><span lang="en">Jump to question</span>
+      <select id="jump">
+        <option value="top">↑</option>
+        <option value="q1">1</option>
+        <option value="q2">2</option>
+        <option value="q3">3</option>
+        <option value="q4">4</option>
+        <option value="q5">5</option>
+        <option value="q6">6</option>
+        <option value="q7">7</option>
+        <option value="q8">8</option>
+        <option value="q9">9</option>
+        <option value="q10">10</option>
+        <option value="q11">11</option>
+        <option value="q12">12</option>
+        <option value="q13">13</option>
+        <option value="q14">14</option>
+        <option value="q15">15</option>
+        <option value="q16">16</option>
+        <option value="q17">17</option>
+        <option value="q18">18</option>
+        <option value="q19">19</option>
+        <option value="q20">20</option>
+        <option value="q21">21</option>
+        <option value="q22">22</option>
+        <option value="q23">23</option>
+        <option value="q24">24</option>
+        <option value="q25">25</option>
+        <option value="q26">26</option>
+        <option value="q27">27</option>
+        <option value="q28">28</option>
+        <option value="q29">29</option>
+        <option value="q30">30</option>
+        <option value="q31">31</option>
+        <option value="q32">32</option>
+        <option value="q33">33</option>
+        <option value="q34">34</option>
+        <option value="q35">35</option>
+        <option value="q36">36</option>
+        <option value="q37">37</option>
+        <option value="q38">38</option>
+        <option value="q39">39</option>
+        <option value="q40">40</option>
+        <option value="q41">41</option>
+        <option value="q42">42</option>
+        <option value="q43">43</option>
+        <option value="q44">44</option>
+        <option value="q45">45</option>
+        <option value="q46">46</option>
+        <option value="q47">47</option>
+        <option value="q48">48</option>
+        <option value="q49">49</option>
+        <option value="q50">50</option>
+        <option value="q51">51</option>
+        <option value="q52">52</option>
+        <option value="q53">53</option>
+        <option value="q54">54</option>
+        <option value="q55">55</option>
+        <option value="q56">56</option>
+        <option value="q57">57</option>
+        <option value="q58">58</option>
+        <option value="q59">59</option>
+        <option value="q60">60</option>
+        <option value="q61">61</option>
+        <option value="q62">62</option>
+        <option value="q63">63</option>
+        <option value="q64">64</option>
+      </select>
+    </label>
+  </div>
+</div>
+<main>
+    <article id="q1" aria-labelledby="stem1">
+      <header class="question"><span class="index">01</span><h2 id="stem1"><span lang="ja">既存のコンテナの中で別のコマンドを実行するにはどのコマンドを使いますか。</span><span lang="zh-CN">用哪个命令在现有容器里执行另一条命令？</span><span lang="en">In Kubernetes, which command is used to run another command within an existing container?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">kubectl exec</span><span lang="zh-CN">kubectl exec</span><span lang="en">kubectl exec</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">kubectl run</span><span lang="zh-CN">kubectl run</span><span lang="en">kubectl run</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">kubectl apply</span><span lang="zh-CN">kubectl apply</span><span lang="en">kubectl apply</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">kubectl attach</span><span lang="zh-CN">kubectl attach</span><span lang="en">kubectl attach</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">稼働中のコンテナで新しいプロセスを実行します。</span><span lang="zh-CN">在运行中的容器内启动新进程。</span><span lang="en">exec runs a new process in a running container.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">新しい Pod を作ります。</span><span lang="zh-CN">创建新的 Pod。</span><span lang="en">run creates a Pod.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">マニフェストを適用します。</span><span lang="zh-CN">应用资源清单。</span><span lang="en">apply applies a manifest.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">既存プロセスの入出力に接続します。</span><span lang="zh-CN">连接现有进程的输入输出。</span><span lang="en">attach connects to an existing process’s streams.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q2" aria-labelledby="stem2">
+      <header class="question"><span class="index">02</span><h2 id="stem2"><span lang="ja">Kubernetes の Service オブジェクトが提供する機能はどれですか。</span><span lang="zh-CN">哪项是 Kubernetes Service 对象提供的能力？</span><span lang="en">In Kubernetes architecture, which capability is exclusively provided by a Service object?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">変化する Pod 群に安定したネットワーク接続先を提供する</span><span lang="zh-CN">为动态变化的一组 Pod 提供稳定网络端点</span><span lang="en">Maintaining persistent network endpoints for dynamic pod groups</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">ノードのネットワークしきい値で Pod を配置する</span><span lang="zh-CN">按节点网络阈值安排 Pod</span><span lang="en">Orchestrating pod placement based on node network thresholds</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">TLS 証明書のローテーションを自動化する</span><span lang="zh-CN">自动轮换 TLS 基础设施证书</span><span lang="en">Automating certificate rotation for TLS-secured infrastructure</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">ワーカーノードのシステムにネットワーク検査を実行する</span><span lang="zh-CN">检查工作节点组件的网络</span><span lang="en">Executing network checks on worker node system components</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">Pod の入れ替わりから独立した接続先を提供します。</span><span lang="zh-CN">提供独立于后端 Pod 变更的稳定地址。</span><span lang="en">A Service provides a stable endpoint independent of Pod churn.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">配置先を決めるのはスケジューラーです。</span><span lang="zh-CN">调度器决定放置位置。</span><span lang="en">The scheduler handles placement.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">証明書の管理は cert-manager などが担当します。</span><span lang="zh-CN">证书轮换由 cert-manager 等系统负责。</span><span lang="en">Tools such as cert-manager handle certificate rotation.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">Service はネットワーク診断ツールではありません。</span><span lang="zh-CN">Service 不执行节点网络诊断。</span><span lang="en">Service does not run node diagnostics.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q3" aria-labelledby="stem3">
+      <header class="question"><span class="index">03</span><h2 id="stem3"><span lang="ja">PDB で自発的なノード保守中に指定数の Pod を利用可能に維持するフィールドはどれですか。</span><span lang="zh-CN">PDB 中哪个字段保证自愿维护时按指定数量保留可用 Pod？</span><span lang="en">When configuring a PodDisruption Budget in Kubernetes, which field ensures that a specified number of Pods remain available during voluntary node maintenance?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">voluntaryMin</span><span lang="zh-CN">voluntaryMin</span><span lang="en">voluntaryMin</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">minAvailable</span><span lang="zh-CN">minAvailable</span><span lang="en">minAvailable</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">minPods</span><span lang="zh-CN">minPods</span><span lang="en">minPods</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">minReplicas</span><span lang="zh-CN">minReplicas</span><span lang="en">minReplicas</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">このフィールドはありません。</span><span lang="zh-CN">没有此字段。</span><span lang="en">voluntaryMin is not a PDB field.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">利用可能な Pod の最小数または割合を指定します。</span><span lang="zh-CN">指定最少可用 Pod 数或比例。</span><span lang="en">minAvailable sets a minimum available count or percentage.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">minPods は PDB のフィールドではありません。</span><span lang="zh-CN">minPods 不是 PDB 字段。</span><span lang="en">minPods is not a PDB field.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">minReplicas は HPA の設定です。</span><span lang="zh-CN">minReplicas 属于 HPA。</span><span lang="en">minReplicas is an HPA setting.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q4" aria-labelledby="stem4">
+      <header class="question"><span class="index">04</span><h2 id="stem4"><span lang="ja">Kubernetes の Service のタイプはいくつですか。</span><span lang="zh-CN">Kubernetes 有几种 Service 类型？</span><span lang="en">How many types of services are there in Kubernetes?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">2 種類</span><span lang="zh-CN">两种</span><span lang="en">Two</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">3 種類</span><span lang="zh-CN">三种</span><span lang="en">Three</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">4 種類</span><span lang="zh-CN">四种</span><span lang="en">Four</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">5 種類</span><span lang="zh-CN">五种</span><span lang="en">Five</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>C</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">外部公開形式などを数え落としています。</span><span lang="zh-CN">漏掉了其他访问类型。</span><span lang="en">Two omits additional exposure types.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">ExternalName も正式なタイプです。</span><span lang="zh-CN">ExternalName 也是正式类型。</span><span lang="en">ExternalName is also an official type.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">ClusterIP、NodePort、LoadBalancer、ExternalName の四つです。</span><span lang="zh-CN">共有 ClusterIP、NodePort、LoadBalancer、ExternalName 四种。</span><span lang="en">The four are ClusterIP, NodePort, LoadBalancer, and ExternalName.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">ヘッドレスは別の type ではなく clusterIP: None です。</span><span lang="zh-CN">无头 Service 使用 clusterIP: None，并非独立 type。</span><span lang="en">Headless is configured with clusterIP: None rather than a fifth type.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q5" aria-labelledby="stem5">
+      <header class="question"><span class="index">05</span><h2 id="stem5"><span lang="ja">需要に応じてインスタンス数を自動で増減する処理を何と呼びますか。</span><span lang="zh-CN">按需求自动增减实例数量的过程叫什么？</span><span lang="en">What is the term for the process of automatically increasing or decreasing the number of instances based on demand?</span><small class="source-tag"><span lang="ja">原文の表記 Oral</span><span lang="zh-CN">原稿标记 Oral</span><span lang="en">Source label: Oral</span></small></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">垂直スケーリング</span><span lang="zh-CN">垂直扩缩容</span><span lang="en">Vertical scaling</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">負荷分散</span><span lang="zh-CN">负载均衡</span><span lang="en">Load balancing</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">水平スケーリング</span><span lang="zh-CN">水平扩缩容</span><span lang="en">Horizontal scaling</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">サーバー最適化</span><span lang="zh-CN">服务器优化</span><span lang="en">Server optimisation</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>C</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">既存インスタンスの CPU やメモリーなどを増減します。</span><span lang="zh-CN">调整现有实例的 CPU 或内存等资源。</span><span lang="en">Vertical scaling changes resources per instance.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">既存インスタンス間でリクエストを分散します。</span><span lang="zh-CN">将请求分散到现有实例。</span><span lang="en">Load balancing distributes requests among existing instances.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">自動化された水平スケーリングがレプリカ数を変えます。</span><span lang="zh-CN">自动水平扩缩容调整副本数。</span><span lang="en">Horizontal autoscaling changes the replica count with demand.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">サーバー設定の改善を指す一般的な表現です。</span><span lang="zh-CN">这是服务器配置改善的一般术语。</span><span lang="en">Server optimization is a broad tuning term.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q6" aria-labelledby="stem6">
+      <header class="question"><span class="index">06</span><h2 id="stem6"><span lang="ja">NodePort の機能は ClusterIP と比べてどう拡張されていますか。</span><span lang="zh-CN">NodePort 相比 ClusterIP 扩展了什么功能？</span><span lang="en">How does the functionality of a NodePort Service in Kubernetes extend beyond that of a ClusterIP Service?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">両方が安定した内部 IP を提供し、NodePort は各ノードの固定ポートでも公開する</span><span lang="zh-CN">二者都有稳定的集群内部 IP，NodePort 还通过各节点上的固定端口公开</span><span lang="en">While both provide a stable cluster-internal IP, NodePort also exposes the service on a fixed port on every cluster node, allowing external access</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">NodePort には仮想 IP がなく、ノードのポートのみ使う</span><span lang="zh-CN">NodePort 没有虚拟 IP，只用节点端口</span><span lang="en">The main difference is that NodePort Services do not assign a virtual IP and rely solely on the node ports for communication</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">NodePort はクラウドのロードバランサーを自動で作る</span><span lang="zh-CN">NodePort 会自动供应云负载均衡器</span><span lang="en">NodePort Services automatically provision a cloud load balancer to route traffic, which ClusterIP does not</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">ClusterIP は仮想 IP で外部公開し、NodePort は Pod の IP を使用する</span><span lang="zh-CN">ClusterIP 通过虚拟 IP 对外公开，而 NodePort 使用 Pod 物理 IP</span><span lang="en">ClusterIP Services expose the service externally via a virtual IP, but NodePort uses the physical IPs of the Pods</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">内部 ClusterIP に加え、NodeIP:nodePort でもアクセスできます。</span><span lang="zh-CN">除内部 ClusterIP 外，还可通过 NodeIP:nodePort 访问。</span><span lang="en">NodePort retains the ClusterIP and adds access on NodeIP:nodePort.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">NodePort にも ClusterIP が割り当てられます。</span><span lang="zh-CN">NodePort 也分配 ClusterIP。</span><span lang="en">A NodePort Service also has a ClusterIP.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">外部 LB の作成は通常 LoadBalancer タイプの機能です。</span><span lang="zh-CN">创建外部负载均衡器通常属于 LoadBalancer 类型。</span><span lang="en">Provisioning an external load balancer is associated with type LoadBalancer.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">ClusterIP は通常内部用で、NodePort はノードの IP を使います。</span><span lang="zh-CN">ClusterIP 通常用于内部，NodePort 使用节点 IP。</span><span lang="en">ClusterIP is generally internal, and NodePort uses node IPs.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q7" aria-labelledby="stem7">
+      <header class="question"><span class="index">07</span><h2 id="stem7"><span lang="ja">繰り返し実行するバッチタスクの管理に適したオブジェクトはどれですか。</span><span lang="zh-CN">应使用哪个 Kubernetes 对象管理需要定期重复运行的批处理任务？</span><span lang="en">In Kubernetes, which object is recommended for managing jobs that need to run multiple times according to a batch process?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">CronJob</span><span lang="zh-CN">CronJob</span><span lang="en">CronJob</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">Deployment</span><span lang="zh-CN">Deployment</span><span lang="en">Deployment</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">StatefulSet</span><span lang="zh-CN">StatefulSet</span><span lang="en">StatefulSet</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">DaemonSet</span><span lang="zh-CN">DaemonSet</span><span lang="en">DaemonSet</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">スケジュールに従い Job を作ります。</span><span lang="zh-CN">按时间表创建 Job。</span><span lang="en">CronJob creates Jobs on a schedule.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">長期稼働するレプリカ向けです。</span><span lang="zh-CN">用于维持长期运行副本。</span><span lang="en">Deployment manages continuously running replicas.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">安定した識別子を持つワークロード向けです。</span><span lang="zh-CN">适合需要稳定标识的工作负载。</span><span lang="en">StatefulSet targets stable identities.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">対象ノードごとに Pod を維持します。</span><span lang="zh-CN">为适用节点维护一个 Pod。</span><span lang="en">DaemonSet maintains one Pod per eligible node.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q8" aria-labelledby="stem8">
+      <header class="question"><span class="index">08</span><h2 id="stem8"><span lang="ja">ClusterIP を割り当てずに作成した Service を何と呼びますか。</span><span lang="zh-CN">没有分配 ClusterIP 的 Service 叫什么？</span><span lang="en">In Kubernetes, what is a service called when it is created without a ClusterIP?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">ステートレス Service</span><span lang="zh-CN">无状态 Service</span><span lang="en">Stateless Service</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">ヘッドレス Service</span><span lang="zh-CN">无头 Service</span><span lang="en">Headless Service</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">匿名 Service</span><span lang="zh-CN">匿名 Service</span><span lang="en">Anonymous Service</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">クラスターなし Service</span><span lang="zh-CN">无集群 Service</span><span lang="en">Clusterless Service</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">ステートレスはアプリの状態の性質です。</span><span lang="zh-CN">无状态描述应用状态特征。</span><span lang="en">Stateless describes an application’s state model.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">clusterIP: None を指定し、通常 DNS がバックエンドを返します。</span><span lang="zh-CN">设置 clusterIP: None，DNS 通常直接返回后端地址。</span><span lang="en">Set clusterIP: None so DNS can return backend addresses.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">Service には名前が必要です。</span><span lang="zh-CN">该资源仍需命名。</span><span lang="en">The Service still has a name.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">クラスター外の Service という意味ではありません。</span><span lang="zh-CN">该词不代表 Service 位于集群之外。</span><span lang="en">It remains a Service in the cluster.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q9" aria-labelledby="stem9">
+      <header class="question"><span class="index">09</span><h2 id="stem9"><span lang="ja">Kubernetes 向けのクラウドネイティブストレージのオーケストレーションに広く使われるソフトウェアはどれですか。</span><span lang="zh-CN">哪款软件广泛用于 Kubernetes 云原生存储编排？</span><span lang="en">Which software is widely used in Kubernetes environments for cloud-native storage orchestration?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">istio</span><span lang="zh-CN">istio</span><span lang="en">istio</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">Rook</span><span lang="zh-CN">Rook</span><span lang="en">Rook</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">Fluentd</span><span lang="zh-CN">Fluentd</span><span lang="en">Fluentd</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">Prometheus</span><span lang="zh-CN">Prometheus</span><span lang="en">Prometheus</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">サービスメッシュです。</span><span lang="zh-CN">是服务网格。</span><span lang="en">Istio is a service mesh.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">Kubernetes で Ceph などのストレージをデプロイ・運用します。</span><span lang="zh-CN">用于在 Kubernetes 中部署和运维 Ceph 等存储。</span><span lang="en">Rook deploys and manages storage such as Ceph on Kubernetes.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">ログ収集基盤です。</span><span lang="zh-CN">用于日志收集。</span><span lang="en">Fluentd collects logs.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">メトリクス監視基盤です。</span><span lang="zh-CN">用于指标监控。</span><span lang="en">Prometheus monitors metrics.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q10" aria-labelledby="stem10">
+      <header class="question"><span class="index">10</span><h2 id="stem10"><span lang="ja">Kubernetes で認証情報を専用リソースに格納するためのコマンドはどれですか。</span><span lang="zh-CN">在 Kubernetes 中，哪个命令创建专门存放认证凭据的对象？</span><span lang="en">When managing authentication credentials in a Kubernetes cluster, which command initializes a dedicated object for securing this data?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">kubectl create configmap</span><span lang="zh-CN">kubectl create configmap</span><span lang="en">kubectl create configmap</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">kubectl create secret</span><span lang="zh-CN">kubectl create secret</span><span lang="en">kubectl create secret</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">kubectl create serviceaccount</span><span lang="zh-CN">kubectl create serviceaccount</span><span lang="en">kubectl create serviceaccount</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">kubectl create token</span><span lang="zh-CN">kubectl create token</span><span lang="en">kubectl create token</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">機密性のない設定用です。</span><span lang="zh-CN">用于非敏感配置。</span><span lang="en">ConfigMaps hold non-sensitive configuration.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">Secret リソースを作成します。保存時暗号化などは別途設定します。</span><span lang="zh-CN">创建 Secret 对象。静态加密等保护需另外配置。</span><span lang="en">It creates a Secret. Encryption at rest is configured separately.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">ワークロードの識別子を作ります。</span><span lang="zh-CN">创建工作负载身份。</span><span lang="en">This creates a workload identity.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">ServiceAccount のトークンを要求する操作です。</span><span lang="zh-CN">为服务账号申请令牌。</span><span lang="en">This requests a token for a ServiceAccount.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q11" aria-labelledby="stem11">
+      <header class="question"><span class="index">11</span><h2 id="stem11"><span lang="ja">Pod におけるエフェメラルストレージとは何ですか。</span><span lang="zh-CN">对 Pod 而言，临时存储是什么？</span><span lang="en">In Kubernetes, what is Ephemeral Storage with respect to a Pod?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">Pod 再起動後もデータを保持する永続ストレージ</span><span lang="zh-CN">在 Pod 重启后保留数据的持久存储</span><span lang="en">A type of persistent storage that retains data across pod restarts</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">Pod に割り当てられ、削除時に消える一時ストレージ</span><span lang="zh-CN">分配给 Pod 并随 Pod 删除而清除的临时存储</span><span lang="en">Temporary storage assigned to a Pod, which is deleted when the Pod is removed</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">Pod 専用のネットワークストレージ</span><span lang="zh-CN">由 Pod 独占的网络存储</span><span lang="en">Network attached storage used exclusively by the Pod</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">ノードに付けた Pod 専用の物理記憶装置</span><span lang="zh-CN">连接到节点的 Pod 专用物理存储设备</span><span lang="en">A dedicated physical storage device attached to the node for Pod use</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">Pod の削除を超えるデータ保持は永続ストレージの目的です。</span><span lang="zh-CN">跨 Pod 删除保留数据是持久存储的用途。</span><span lang="en">Retention beyond Pod deletion is a persistent storage goal.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">emptyDir などは Pod の寿命に依存します。</span><span lang="zh-CN">emptyDir 等存储与 Pod 生命周期绑定。</span><span lang="en">An emptyDir, for example, is tied to the Pod’s lifetime.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">ネットワーク接続かどうかは一時性を定義しません。</span><span lang="zh-CN">是否通过网络连接与临时性无关。</span><span lang="en">Network attachment does not define ephemerality.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">専用物理デバイスは不要です。</span><span lang="zh-CN">不要求专用物理设备。</span><span lang="en">A dedicated physical device is not required.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q12" aria-labelledby="stem12">
+      <header class="question"><span class="index">12</span><h2 id="stem12"><span lang="ja">クラウドネイティブセキュリティの 4C を、外側から内側へ並べるとどうなりますか。</span><span lang="zh-CN">云原生安全 4C 框架从外到内的正确顺序是什么？</span><span lang="en">In the context of Cloud Native Security, what is the correct order for the 4C's framework?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">クラウド、クラスター、コンテナ、コード</span><span lang="zh-CN">云、集群、容器、代码</span><span lang="en">Cloud, Clusters, Containers, Code</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">コード、コンテナ、クラスター、クラウド</span><span lang="zh-CN">代码、容器、集群、云</span><span lang="en">Code, Containers, Clusters, Cloud</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">クラスター、クラウド、コンテナ、コード</span><span lang="zh-CN">集群、云、容器、代码</span><span lang="en">Clusters, Cloud, Containers, Code</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">コード、クラスター、コンテナ、クラウド</span><span lang="zh-CN">代码、集群、容器、云</span><span lang="en">Code, Clusters, Containers, Cloud</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">クラウド基盤からクラスター、コンテナ、アプリコードへ進みます。</span><span lang="zh-CN">从云基础设施依次进入集群、容器和应用代码。</span><span lang="en">This moves from cloud infrastructure inward to cluster, container, and code.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">内側から外側への逆順です。</span><span lang="zh-CN">这是从内到外的反序。</span><span lang="en">This is the reverse, from innermost to outermost.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">クラウドがクラスターの外側です。</span><span lang="zh-CN">云位于集群的外层。</span><span lang="en">Cloud is outside the cluster layer.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">コンテナはクラスターの内側です。</span><span lang="zh-CN">容器位于集群内部。</span><span lang="en">Containers sit inside the cluster layer.</span></span></li>
+        </ol>
+        <p class="refs"><span lang="ja">参考資料</span><span lang="zh-CN">参考资料</span><span lang="en">References</span> <a href="https://kubernetes.io/docs/concepts/security/cloud-native-security/">The 4Cs of Cloud Native Security</a></p>
+        </div>
+      </details>
+    </article>
+    <article id="q13" aria-labelledby="stem13">
+      <header class="question"><span class="index">13</span><h2 id="stem13"><span lang="ja">Container Storage Interface (CSI) 仕様の主な目的は何ですか。</span><span lang="zh-CN">容器存储接口（CSI）规范的主要目的是什么？</span><span lang="en">What is the primary purpose of the Container Storage Interface (CSI) specification?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">Docker や CRI-O のランタイムインターフェースを定義する</span><span lang="zh-CN">定义 Docker、CRI-O 等运行时接口</span><span lang="en">To define a standard interface for container runtimes like Docker and CRI-O</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">オーケストレーターが異なるベンダーのストレージを扱う共通 API を提供する</span><span lang="zh-CN">提供统一 API，供编排器使用和管理不同厂商的存储</span><span lang="en">To provide a uniform API for container orchestrators to expose and manage storage from different vendors</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">コントロールプレーン間の通信を保護する</span><span lang="zh-CN">保护控制平面组件之间的通信</span><span lang="en">To secure communication between Kubernetes control plane components</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">イメージレジストリーの認証を規定する</span><span lang="zh-CN">规定镜像仓库认证方式</span><span lang="en">To specify image registry authentication for container platforms</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">ランタイムのインターフェースは CRI です。</span><span lang="zh-CN">编排器连接运行时使用 CRI。</span><span lang="en">CRI covers the orchestrator-to-runtime interface.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">ストレージの作成、接続、マウントなどを共通化します。</span><span lang="zh-CN">标准化存储创建、连接和挂载等操作。</span><span lang="en">CSI standardizes volume provisioning, attachment, and mounting calls.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">コントロールプレーンの通信には TLS などを使用します。</span><span lang="zh-CN">控制平面通信通过 TLS 等保护。</span><span lang="en">TLS and related controls secure control-plane communications.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">レジストリー認証はイメージ取得の課題です。</span><span lang="zh-CN">镜像仓库认证属于镜像拉取流程。</span><span lang="en">Registry authentication is part of the image-pull workflow.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q14" aria-labelledby="stem14">
+      <header class="question"><span class="index">14</span><h2 id="stem14"><span lang="ja">NSA と CISA のガイドラインに沿って Kubernetes のセキュリティ態勢を評価する OSS はどれですか。</span><span lang="zh-CN">哪款开源工具专门按照 NSA 与 CISA 指南评估 Kubernetes 安全状况？</span><span lang="en">Which open-source tool is specifically designed for assessing the security posture of Kubernetes clusters according to NSA and CISA guidelines?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">Falco</span><span lang="zh-CN">Falco</span><span lang="en">Falco</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">CubeScape</span><span lang="zh-CN">CubeScape</span><span lang="en">CubeScape</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">Aqua Security</span><span lang="zh-CN">Aqua Security</span><span lang="en">Aqua Security</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">Sysdig Secure</span><span lang="zh-CN">Sysdig Secure</span><span lang="en">Sysdig Secure</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">実行中のイベントを監視して異常を検出します。</span><span lang="zh-CN">监控运行时事件并检测异常。</span><span lang="en">Falco detects suspicious runtime events.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">正しい綴りは Kubescape です。NSA/CISA の強化指針に沿った評価ができます。</span><span lang="zh-CN">正确拼写是 Kubescape，支持依据 NSA/CISA 加固指南进行检查。</span><span lang="en">The intended tool is Kubescape, which assesses clusters against NSA/CISA hardening guidance.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">Aqua Security はベンダー・プラットフォーム名です。</span><span lang="zh-CN">Aqua Security 是厂商及平台名。</span><span lang="en">Aqua Security is a vendor and platform brand.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">Sysdig Secure は商用セキュリティ製品です。</span><span lang="zh-CN">Sysdig Secure 是商业安全产品。</span><span lang="en">Sysdig Secure is a commercial security product.</span></span></li>
+        </ol>
+        <p class="refs"><span lang="ja">参考資料</span><span lang="zh-CN">参考资料</span><span lang="en">References</span> <a href="https://kubescape.io/docs/frameworks-and-controls/">Kubescape</a></p>
+        </div>
+      </details>
+    </article>
+    <article id="q15" aria-labelledby="stem15">
+      <header class="question"><span class="index">15</span><h2 id="stem15"><span lang="ja">PVC の削除後、管理者が手動で再利用や削除を判断する PV の回収ポリシーはどれですか。</span><span lang="zh-CN">删除 PVC 后应由管理员手动回收底层数据时，PV 使用哪种回收策略？</span><span lang="en">In the context of Persistent Volume Claims (PVCs) in Kubernetes, what is the Manual Reclamation Policy typically recognised as?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">保持</span><span lang="zh-CN">保留</span><span lang="en">Retain</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">再利用</span><span lang="zh-CN">回收再利用</span><span lang="en">Recycle</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">再取得</span><span lang="zh-CN">回收</span><span lang="en">Reclaim</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">解放</span><span lang="zh-CN">释放</span><span lang="en">Release</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">基になるストレージを保持し、管理者が処理します。</span><span lang="zh-CN">保留底层存储，等待管理员处理。</span><span lang="en">Retain preserves the underlying storage for manual reclamation.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">Recycle は従来の自動消去方式です。</span><span lang="zh-CN">Recycle 是旧式自动清理方式。</span><span lang="en">Recycle is a legacy scrubbing policy.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">reclaimPolicy は概念名で、Reclaim はその値ではありません。</span><span lang="zh-CN">reclaimPolicy 是字段，Reclaim 不是取值。</span><span lang="en">Reclaim names the concept, not a policy value.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">Released は PV の状態です。</span><span lang="zh-CN">Released 是 PV 状态。</span><span lang="en">Released is a PV phase.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q16" aria-labelledby="stem16">
+      <header class="question"><span class="index">16</span><h2 id="stem16"><span lang="ja">webserver Deployment を再作成せず、nginx のイメージを nginx:mainline に変更するコマンドはどれですか。</span><span lang="zh-CN">哪个命令能不重建 webserver Deployment，直接把 nginx 容器镜像改成 nginx:mainline？</span><span lang="en">What kubectl command changes the container image to 'nginx:mainline' for the nginx container in the webserver deployment without requiring recreation of the deployment?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">kubectl set image deployment/webserver nginx=nginx:mainline</span><span lang="zh-CN">kubectl set image deployment/webserver nginx=nginx:mainline</span><span lang="en">kubectl set image deployment/webserver nginx=nginx:mainline</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">kubectl rollout restart deployment/webserver</span><span lang="zh-CN">kubectl rollout restart deployment/webserver</span><span lang="en">kubectl rollout restart deployment/webserver</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">kubectl edit deployment/webserver</span><span lang="zh-CN">kubectl edit deployment/webserver</span><span lang="en">kubectl edit deployment/webserver</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">kubectl patch deployment/webserver --type merge -p '{&quot;spec&quot;: {&quot;containers&quot;: [{&quot;name&quot;:&quot;nginx&quot;,&quot;image&quot;:&quot;nginx:mainline&quot;}]}}'</span><span lang="zh-CN">kubectl patch deployment/webserver --type merge -p '{&quot;spec&quot;: {&quot;containers&quot;: [{&quot;name&quot;:&quot;nginx&quot;,&quot;image&quot;:&quot;nginx:mainline&quot;}]}}'</span><span lang="en">kubectl patch deployment/webserver --type merge -p '{&quot;spec&quot;: {&quot;containers&quot;: [{&quot;name&quot;:&quot;nginx&quot;,&quot;image&quot;:&quot;nginx:mainline&quot;}]}}'</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">指定コンテナのイメージを更新し、ロールアウトを起動します。</span><span lang="zh-CN">更新指定容器的镜像并触发滚动发布。</span><span lang="en">set image updates the named container and triggers a rollout.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">既存テンプレートのイメージを変えずに再起動します。</span><span lang="zh-CN">重启现有工作负载，不改镜像字段。</span><span lang="en">rollout restart restarts workloads without setting a new image.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">エディターで画像名を手動変更できますが、コマンドだけでは指定されません。</span><span lang="zh-CN">打开编辑器后可以手改镜像，但命令本身没有指定新镜像。</span><span lang="en">edit can achieve it manually, but the shown command does not set the image.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">Deployment のパスは spec.template.spec.containers です。</span><span lang="zh-CN">Deployment 中正确路径为 spec.template.spec.containers。</span><span lang="en">The path is spec.template.spec.containers, not spec.containers.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q17" aria-labelledby="stem17">
+      <header class="question"><span class="index">17</span><h2 id="stem17"><span lang="ja">CI/CD でデプロイ後、起動したコンテナが数分以内に CrashLoopBackOff になりました。最もあり得る原因は何ですか。</span><span lang="zh-CN">微服务经 CI/CD 部署后曾正常启动，但数分钟内进入 CrashLoopBackOff。最可能的原因是什么？</span><span lang="en">A DevOps team deploys a new microservice via a CI/CD pipeline. The deployment initially succeeds, but within minutes, the Pod enters a CrashLoopBackOff state. Deployment logs show the container started successfully before failing. What is the most probable cause?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">NetworkPolicy が外部依存先への egress を遮断している</span><span lang="zh-CN">网络策略阻止访问外部依赖的出站流量</span><span lang="en">The cluster's network policies are blocking egress traffic to external dependencies</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">初期化中にアプリで未処理例外が発生した</span><span lang="zh-CN">应用运行时初始化发生未处理异常</span><span lang="en">The application encountered an unhandled exception during runtime initialization</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">CPU 上限がピーク負荷に対し低すぎる</span><span lang="zh-CN">CPU 限制无法满足峰值负载</span><span lang="en">The configured CPU limit is too low for the service's peak load</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">デプロイ中にレジストリー認証情報が失効した</span><span lang="zh-CN">部署过程中镜像仓库凭据过期</span><span lang="en">The container registry credentials expired during the deployment process</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">依存先にアクセスできずアプリが終了する可能性はありますが、通信障害を示す情報はありません。</span><span lang="zh-CN">阻断外部依赖可能导致进程退出，但题中没有网络证据。</span><span lang="en">Blocked dependencies can cause an exit, but no networking evidence is given.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">起動後のプロセスが異常終了する説明です。実際の原因は終了コードと直前のログで確認します。</span><span lang="zh-CN">这直接解释启动后的异常退出，实际原因需查退出码与前一次日志。</span><span lang="en">An exception explains a post-start crash. Confirm with the exit code and previous logs.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">CPU 制限は一般にスロットリングを起こします。</span><span lang="zh-CN">CPU 限制通常导致节流。</span><span lang="en">Low CPU limits normally throttle the process.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">レジストリー認証の問題は通常、起動前のイメージ取得に現れます。</span><span lang="zh-CN">仓库认证问题通常在启动前拉取镜像时出现。</span><span lang="en">Registry credentials usually affect image pulls before startup.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q18" aria-labelledby="stem18">
+      <header class="question"><span class="index">18</span><h2 id="stem18"><span lang="ja">Pod 内のコンテナが通常共有する Linux 名前空間はどれですか。</span><span lang="zh-CN">同一个 Pod 中的容器通常共享哪个 Linux 命名空间？</span><span lang="en">In a Pod, which Linux namespace do containers usually share?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">ユーザー名前空間</span><span lang="zh-CN">用户命名空间</span><span lang="en">User namespace</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">ネットワーク名前空間</span><span lang="zh-CN">网络命名空间</span><span lang="en">Network namespace</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">マウント名前空間</span><span lang="zh-CN">挂载命名空间</span><span lang="en">Mount namespace</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">UTS 名前空間</span><span lang="zh-CN">UTS 命名空间</span><span lang="en">UTS namespace</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">ユーザー名前空間の扱いは構成やランタイムに依存します。</span><span lang="zh-CN">用户命名空间的使用取决于配置和运行时。</span><span lang="en">User-namespace behavior depends on configuration and runtime.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">IP、ポート空間、localhost を共有します。</span><span lang="zh-CN">共享 IP、端口空间及 localhost。</span><span lang="en">Containers share the Pod IP, port space, and localhost.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">同じボリュームをマウントできますが、各コンテナのファイルシステムは別です。</span><span lang="zh-CN">容器可挂载同一卷，但各容器有独立文件系统。</span><span lang="en">Containers can share volumes while keeping separate filesystem mounts.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">ホスト名の扱いは同じでも、Pod モデルの共有として確実なのはネットワークです。</span><span lang="zh-CN">即使容器内主机名一致，Kubernetes Pod 模型明确保证共享的是网络。</span><span lang="en">The Kubernetes Pod model explicitly guarantees the shared network namespace.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q19" aria-labelledby="stem19">
+      <header class="question"><span class="index">19</span><h2 id="stem19"><span lang="ja">無停止が求められる更新で、ブルーグリーンデプロイの特徴はどれですか。</span><span lang="zh-CN">要求零停机更新时，蓝绿部署的标志性做法是什么？</span><span lang="en">When updating a critical application with zero-downtime requirements, what is a defining feature of Blue-Green Deployment?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">二つの本番環境を並行維持し、検証後に全トラフィックを切り替える</span><span lang="zh-CN">并行维护两套生产环境，验证后切换全部流量</span><span lang="en">It maintains two parallel production environments and shifts all traffic instantly after validation, minimizing user impact.</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">更新時の急増にオンデマンドスケーリングで対応する</span><span lang="zh-CN">更新期间通过按需扩缩容应对流量突增</span><span lang="en">It relies on-demand scaling to handle traffic spikes during updates, often using cloud auto-scaling groups.</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">別環境なしに機能フラグで段階的に切り替える</span><span lang="zh-CN">不另建环境，通过功能开关逐步切换</span><span lang="en">It requires feature flags to toggle functionality incrementally without deploying separate environments.</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">A/B テスト基盤と統合してユーザー指標を比較する</span><span lang="zh-CN">接入 A/B 测试系统，实时比较参与指标</span><span lang="en">It integrates directly with A/B testing frameworks to compare user engagement metrics in real-time.</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">現行系と新系を用意して接続先を切り替え、旧系を切り戻しにも使えます。</span><span lang="zh-CN">同时准备旧版和新版环境，切换入口，旧环境还可用于回滚。</span><span lang="en">Keep old and new environments and switch traffic after validation, retaining a rollback target.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">オートスケーリングは別の負荷対応策です。</span><span lang="zh-CN">自动扩缩容是另一种应对负载的方法。</span><span lang="en">Autoscaling handles changing demand.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">機能フラグはコード内の動作を切り替えます。</span><span lang="zh-CN">功能开关控制代码路径。</span><span lang="en">Feature flags switch application behavior.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">A/B テストは複数バージョンへの同時分流と評価を行います。</span><span lang="zh-CN">A/B 测试同时分流多个版本并比较结果。</span><span lang="en">A/B testing divides traffic to compare versions.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q20" aria-labelledby="stem20">
+      <header class="question"><span class="index">20</span><h2 id="stem20"><span lang="ja">CRI を介してランタイムとやり取りする Kubernetes コンポーネントはどれですか。</span><span lang="zh-CN">哪个 Kubernetes 组件通过 CRI 与运行时交互？</span><span lang="en">Which Kubernetes component interacts with the Container Runtime Interface (CRI)?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">Kubelet</span><span lang="zh-CN">Kubelet</span><span lang="en">Kubelet</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">プロキシ</span><span lang="zh-CN">代理</span><span lang="en">It was Proxy</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">API サーバー</span><span lang="zh-CN">API 服务器</span><span lang="en">API Server</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">スケジューラー</span><span lang="zh-CN">调度器</span><span lang="en">Scheduler</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">kubelet が CRI の gRPC API を呼び出します。</span><span lang="zh-CN">kubelet 调用 CRI 的 gRPC API。</span><span lang="en">The kubelet calls the runtime’s CRI gRPC API.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">kube-proxy は Service の転送を扱います。</span><span lang="zh-CN">kube-proxy 负责 Service 转发。</span><span lang="en">kube-proxy handles Service networking.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">API サーバーはクラスター API を公開します。</span><span lang="zh-CN">API 服务器提供集群 API。</span><span lang="en">The API server exposes the cluster API.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">スケジューラーはノードを選びます。</span><span lang="zh-CN">调度器选择节点。</span><span lang="en">The scheduler chooses a node.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q21" aria-labelledby="stem21">
+      <header class="question"><span class="index">21</span><h2 id="stem21"><span lang="ja">複数レプリカ、ローリング更新、ロールバックが必要なステートレス Web アプリに適したリソースはどれですか。</span><span lang="zh-CN">无状态 Web 应用需要多个副本、滚动更新及易于回滚，应使用哪个资源？</span><span lang="en">In Kubernetes, which resource should you use to run a stateless web application that needs multiple replicas, rolling updates, and easy rollback support?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">Pod</span><span lang="zh-CN">Pod</span><span lang="en">Pod</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">StatefulSet</span><span lang="zh-CN">StatefulSet</span><span lang="en">StatefulSet</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">Deployment</span><span lang="zh-CN">Deployment</span><span lang="en">Deployment</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">DaemonSet</span><span lang="zh-CN">DaemonSet</span><span lang="en">DaemonSet</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>C</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">単体の Pod にこれらの制御機能はありません。</span><span lang="zh-CN">单独 Pod 不提供这些编排能力。</span><span lang="en">A bare Pod has none of those rollout and replica controls.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">安定した識別子が必要な用途向けです。</span><span lang="zh-CN">面向需要稳定标识的应用。</span><span lang="en">StatefulSet is for workloads needing stable identities.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">レプリカの維持、ローリング更新、ロールバックを提供します。</span><span lang="zh-CN">维护副本并提供滚动更新和回滚。</span><span lang="en">Deployment manages replicas, rollout, and rollback.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">対象ノードごとに実行する用途に使います。</span><span lang="zh-CN">用于每个适用节点运行一份副本。</span><span lang="en">DaemonSet is for one copy per eligible node.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q22" aria-labelledby="stem22">
+      <header class="question"><span class="index">22</span><h2 id="stem22"><span lang="ja">CNCF のグループで意見の相違を解消する一般的な方法は何ですか。</span><span lang="zh-CN">CNCF 小组一般怎样解决分歧？</span><span lang="en">In the Cloud Native Computing Foundation (CNCF) groups, how are conflicts typically resolved?</span><small class="source-tag"><span lang="ja">原文の表記 Oral</span><span lang="zh-CN">原稿标记 Oral</span><span lang="en">Source label: Oral</span></small></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">中央機関の多数決</span><span lang="zh-CN">由中央机构按多数做决定</span><span lang="en">Through a majority decision by a central authority</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">討議と投票</span><span lang="zh-CN">通过讨论和投票</span><span lang="en">By discussion and voting</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">プロジェクト責任者の判断に委ねる</span><span lang="zh-CN">交由项目负责人决定</span><span lang="en">By deferring to the project lead's decision</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">自動紛争解決システム</span><span lang="zh-CN">通过自动化争议解决系统</span><span lang="en">Through automated conflict resolution systems</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">個々のグループやプロジェクトに定められた手順があります。</span><span lang="zh-CN">各小组或项目有各自规定的治理程序。</span><span lang="en">Groups and projects have their own governance procedures.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">議論で合意を試み、必要なら定められた投票手続きに従います。</span><span lang="zh-CN">先讨论争取共识，必要时按章程投票。</span><span lang="en">Groups seek consensus through discussion and vote when their governance calls for it.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">単独の責任者の裁定が一般則ではありません。</span><span lang="zh-CN">通常不由单一负责人裁定所有争议。</span><span lang="en">A unilateral decision is not the general model.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">意思決定はコミュニティメンバーが行います。</span><span lang="zh-CN">决策由社区参与者完成。</span><span lang="en">Community members resolve disagreements through governance.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q23" aria-labelledby="stem23">
+      <header class="question"><span class="index">23</span><h2 id="stem23"><span lang="ja">Pod 仕様に基づくコンテナの CPU・メモリー使用状況と制限を、ノード上で監督するエージェントはどれですか。</span><span lang="zh-CN">哪个节点代理根据 Pod 规格监控并落实容器的 CPU、内存边界？</span><span lang="en">In Kubernetes, which node-level agent directly monitors and enforces CPU/memory boundaries for containers based on Pod specifications?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">kube-controller-manager</span><span lang="zh-CN">kube-controller-manager</span><span lang="en">kube-controller-manager</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">kubelet</span><span lang="zh-CN">kubelet</span><span lang="en">kubelet</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">cloud-controller-manager</span><span lang="zh-CN">cloud-controller-manager</span><span lang="en">cloud-controller-manager</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">Container Runtime Interface (CRI)</span><span lang="zh-CN">Container Runtime Interface (CRI)</span><span lang="en">Container Runtime Interface (CRI)</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">コントロールプレーンのコントローラーを実行します。</span><span lang="zh-CN">运行控制平面控制器。</span><span lang="en">The controller manager runs control-plane controllers.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">kubelet が設定をランタイムに渡し、実際の制限は OS の cgroups などで強制されます。</span><span lang="zh-CN">kubelet 将配置传给运行时，实际执行依靠操作系统 cgroups 等。</span><span lang="en">The kubelet passes limits to the runtime. The OS enforces them through mechanisms such as cgroups.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">クラウドリソースとの連携を担当します。</span><span lang="zh-CN">负责和云厂商资源集成。</span><span lang="en">The cloud controller manages cloud integration.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">CRI は通信規格で、エージェントではありません。</span><span lang="zh-CN">CRI 是接口规范，不是代理。</span><span lang="en">CRI is the interface, not the node agent.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q24" aria-labelledby="stem24">
+      <header class="question"><span class="index">24</span><h2 id="stem24"><span lang="ja">クラウドネイティブセキュリティの勉強会を開き、Envoy の新規貢献者を支援し、業界イベントで CNCF を紹介する人の役割はどれですか。</span><span lang="zh-CN">组织云原生安全聚会、指导 Envoy 新贡献者并在行业活动介绍 CNCF 的人，体现哪种角色？</span><span lang="en">A contributor is organizing local meetups about cloud native security, mentoring new Envoy contributors, and presenting CNCF project benefits at industry panels. Which CNCF role do these activities exemplify?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">CNCF アンバサダー</span><span lang="zh-CN">CNCF 大使</span><span lang="en">CNCF Ambassador</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">CNCF Security TAG リード</span><span lang="zh-CN">CNCF 安全 TAG 负责人</span><span lang="en">CNCF Security TAG Lead</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">CNCF エンドユーザー賞受賞者</span><span lang="zh-CN">CNCF 终端用户奖得主</span><span lang="en">CNCF End User Awardee</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">CNCF プロジェクト審査委員</span><span lang="zh-CN">CNCF 项目审查委员会成员</span><span lang="en">CNCF Project Review Committee Member</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">コミュニティ支援、教育、発信を担う役割です。</span><span lang="zh-CN">这一角色通过社区活动、教育和宣讲推广云原生。</span><span lang="en">Ambassadors contribute through outreach, education, and mentorship.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">特定の技術諮問グループを率いる役割です。</span><span lang="zh-CN">负责领导特定技术咨询组。</span><span lang="en">A TAG lead coordinates a technical advisory group.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">表彰を表し、コミュニティ活動を担う役割名ではありません。</span><span lang="zh-CN">这是荣誉称号，不是相应社区职责。</span><span lang="en">An award is recognition rather than this outreach role.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">主な役割はプロジェクトの審査です。</span><span lang="zh-CN">主要职责是审查项目。</span><span lang="en">A review role focuses on evaluating projects.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q25" aria-labelledby="stem25">
+      <header class="question"><span class="index">25</span><h2 id="stem25"><span lang="ja">Kubernetes の支出状況と最適化の機会を分析する、コスト管理専用ツールはどれですか。</span><span lang="zh-CN">哪个专用工具监控 Kubernetes 成本，分析开支及资源优化机会？</span><span lang="en">Which tool is specifically designed for monitoring and managing costs in a Kubernetes environment, providing insights into spending and resource optimisation?</span><small class="source-tag"><span lang="ja">原文の表記 Oral</span><span lang="zh-CN">原稿标记 Oral</span><span lang="en">Source label: Oral</span></small></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">CubeCost</span><span lang="zh-CN">CubeCost</span><span lang="en">CubeCost</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">Prometheus</span><span lang="zh-CN">Prometheus</span><span lang="en">Prometheus</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">Grafana</span><span lang="zh-CN">Grafana</span><span lang="en">Grafana</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">Helm</span><span lang="zh-CN">Helm</span><span lang="en">Helm</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">原文は Kubecost を指します。ワークロードなどに費用を配賦します。</span><span lang="zh-CN">原文应指 Kubecost，可将成本分摊到工作负载等维度。</span><span lang="en">The intended tool is Kubecost, which allocates costs to workloads and other dimensions.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">メトリクス収集は費用基盤に使えますが、費用配賦は別機能です。</span><span lang="zh-CN">指标可供成本计算使用，但 Prometheus 本身不做成本分摊。</span><span lang="en">Prometheus supplies metrics and does not specialize in cost allocation.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">データの可視化が中心です。</span><span lang="zh-CN">侧重数据可视化。</span><span lang="en">Grafana primarily visualizes data.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">Kubernetes のパッケージ管理ツールです。</span><span lang="zh-CN">是 Kubernetes 包管理工具。</span><span lang="en">Helm manages Kubernetes packages.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q26" aria-labelledby="stem26">
+      <header class="question"><span class="index">26</span><h2 id="stem26"><span lang="ja">Kubernetes ワークロード向けの GitOps 継続的デリバリーを提供する CNCF プロジェクトはどれですか。</span><span lang="zh-CN">哪个 CNCF 项目专用于 Kubernetes 工作负载的 GitOps 持续交付？</span><span lang="en">Which Cloud Native Computing Foundation (CNCF) project is specifically designed to provide GitOps-based continuous delivery for Kubernetes workloads?</span><small class="source-tag"><span lang="ja">原文の表記 Oral</span><span lang="zh-CN">原稿标记 Oral</span><span lang="en">Source label: Oral</span></small></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">Prometheus</span><span lang="zh-CN">Prometheus</span><span lang="en">Prometheus</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">Envoy</span><span lang="zh-CN">Envoy</span><span lang="en">Envoy</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">Argo CD</span><span lang="zh-CN">Argo CD</span><span lang="en">Argo CD</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">Fluent Bit</span><span lang="zh-CN">Fluent Bit</span><span lang="en">Fluent Bit</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>C</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">時系列メトリクスとアラートを扱います。</span><span lang="zh-CN">用于时序指标和告警。</span><span lang="en">Prometheus monitors time series and evaluates alerts.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">ネットワークプロキシです。</span><span lang="zh-CN">是网络代理。</span><span lang="en">Envoy is a network proxy.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">Git などの望ましい状態とクラスターを比較・同期します。</span><span lang="zh-CN">对比 Git 等来源的期望状态与集群并同步。</span><span lang="en">Argo CD compares declared desired state with the cluster and syncs it.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">ログなどを収集・転送します。</span><span lang="zh-CN">采集和转发日志等数据。</span><span lang="en">Fluent Bit collects and forwards telemetry such as logs.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q27" aria-labelledby="stem27">
+      <header class="question"><span class="index">27</span><h2 id="stem27"><span lang="ja">分散システムでリクエストが複数サービスを通る経路を記録・分析する信号はどれですか。</span><span lang="zh-CN">在分布式系统中，哪类遥测信号主要记录并分析请求经过多个服务的路径？</span><span lang="en">In telemetry, which entity is primarily used to record and analyse the path that a request takes through various services in a distributed system?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">ログ</span><span lang="zh-CN">日志</span><span lang="en">Logs</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">メトリクス</span><span lang="zh-CN">指标</span><span lang="en">Metrics</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">トレース</span><span lang="zh-CN">追踪</span><span lang="en">Traces</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">イベント</span><span lang="zh-CN">事件</span><span lang="en">Events</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>C</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">ログは個々のメッセージや事象を記録します。</span><span lang="zh-CN">日志记录单条消息或事件。</span><span lang="en">Logs record messages about individual occurrences.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">メトリクスは計数、分布、測定値を集約します。</span><span lang="zh-CN">指标记录计数、分布或测量值。</span><span lang="en">Metrics represent measurements, counts, or distributions.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">関連するスパンを同じトレースにまとめ、経路と所要時間を示します。</span><span lang="zh-CN">用同一 trace 关联各 span，展示路径和耗时。</span><span lang="en">A trace links spans to show a request’s path and timing.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">イベントは特定時点の状態変化などを表します。</span><span lang="zh-CN">事件表示特定时刻发生的变化。</span><span lang="en">Events describe discrete occurrences.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q28" aria-labelledby="stem28">
+      <header class="question"><span class="index">28</span><h2 id="stem28"><span lang="ja">到達不能なノードから Pod が退避された後、Kubernetes はどう対応しますか。</span><span lang="zh-CN">不可达节点上的 Pod 被驱逐后，Kubernetes 会采取什么措施？</span><span lang="en">What action does Kubernetes take after evicting pods from an unreachable node?</span><small class="source-tag"><span lang="ja">原文の表記 Oral</span><span lang="zh-CN">原稿标记 Oral</span><span lang="en">Source label: Oral</span></small></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">別の正常ノードで代替 Pod が起動される</span><span lang="zh-CN">在另一健康节点启动替代 Pod</span><span lang="en">A replacement pod is started on another healthy node</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">Pod は代替なしで永久に削除される</span><span lang="zh-CN">Pod 被永久删除且无替代</span><span lang="en">The pod is permanently deleted without replacement</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">Pod は Terminating に残り続ける</span><span lang="zh-CN">Pod 一直停留在 Terminating</span><span lang="en">The pod remains stuck in a terminating state</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">古いノード上で Failed とマークされるだけ</span><span lang="zh-CN">只在旧节点将 Pod 标记失败</span><span lang="en">The pod is simply marked as failed on the old node</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">Deployment など管理下の Pod は、空き容量があれば別のノードに補充されます。</span><span lang="zh-CN">Deployment 等控制器管理的 Pod 会在有容量时补到其他健康节点。</span><span lang="en">For controller-managed Pods, a replacement can be scheduled on another healthy node if capacity allows.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">単体 Pod なら自動補充されない場合がありますが、一般的な管理下 Pod は置き換えられます。</span><span lang="zh-CN">裸 Pod 可能不补，受控制器管理的通常会替换。</span><span lang="en">Bare Pods are not recreated automatically. Managed workloads generally replace them.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">終了処理が残る場合があっても、一般的な置き換えの説明ではありません。</span><span lang="zh-CN">终止状态可能延迟，但不代表替代行为。</span><span lang="en">Terminating can linger, but does not describe workload reconciliation.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">管理コントローラーは望ましいレプリカ数を回復します。</span><span lang="zh-CN">工作负载控制器会尝试恢复期望副本。</span><span lang="en">A workload controller reconciles back toward the desired replica count.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q29" aria-labelledby="stem29">
+      <header class="question"><span class="index">29</span><h2 id="stem29"><span lang="ja">医療アプリで暗号化された患者 ID を機密データとして渡す場合、候補のうちどの Kubernetes リソースが適切ですか。</span><span lang="zh-CN">医疗应用需要存放加密后的患者 ID。题列资源中哪个适合保存此类敏感数据？</span><span lang="en">When deploying a healthcare application on Kubernetes, which resource should host encrypted patient IDs to comply with HIPAA regulations?</span><small class="source-tag"><span lang="ja">原文の表記 Oral</span><span lang="zh-CN">原稿标记 Oral</span><span lang="en">Source label: Oral</span></small></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">PersistentVolume</span><span lang="zh-CN">PersistentVolume</span><span lang="en">PersistentVolume</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">Secret</span><span lang="zh-CN">Secret</span><span lang="en">Secret</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">ConfigMap</span><span lang="zh-CN">ConfigMap</span><span lang="en">Config Map</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">ラベル</span><span lang="zh-CN">标签</span><span lang="en">Label</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">永続ボリュームに暗号化されたデータを保存する設計もありますが、値の安全な受け渡しには Secret が適します。</span><span lang="zh-CN">可设计加密持久存储，但传递少量敏感值时 Secret 更合适。</span><span lang="en">An encrypted volume can hold durable data. Secret fits delivery of small sensitive values.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">機密値用です。HIPAA 適合は Secret だけで確定せず、アクセス制御、暗号化、監査なども必要です。</span><span lang="zh-CN">Secret 面向敏感值。仅使用 Secret 无法判断 HIPAA 合规，还要考虑访问控制、加密和审计等。</span><span lang="en">Secret is intended for sensitive values. A Secret alone does not establish HIPAA compliance.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">通常の非機密設定用です。</span><span lang="zh-CN">用于普通非敏感配置。</span><span lang="en">ConfigMaps are intended for non-sensitive configuration.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">リソース選択用のメタデータで、患者 ID の保存場所には適しません。</span><span lang="zh-CN">是筛选资源的元数据，不适于存放患者 ID。</span><span lang="en">Labels are selection metadata and unsuitable for patient identifiers.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q30" aria-labelledby="stem30">
+      <header class="question"><span class="index">30</span><h2 id="stem30"><span lang="ja">ノードが到達不能になった場合、既定では Pod の退避までどのくらい待ちますか。</span><span lang="zh-CN">节点不可达后，按默认配置，在驱逐 Pod 前通常等待多久？</span><span lang="en">How long does the Kubernetes Node Controller wait by default before evicting pods from a node that becomes unreachable?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">10 分</span><span lang="zh-CN">10 分钟</span><span lang="en">10 minutes</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">2 分</span><span lang="zh-CN">2 分钟</span><span lang="en">2 minutes</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">5 分</span><span lang="zh-CN">5 分钟</span><span lang="en">5 minutes</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">1 分</span><span lang="zh-CN">1 分钟</span><span lang="en">1 minute</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>C</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">標準の tolerationSeconds は 600 ではありません。</span><span lang="zh-CN">标准 tolerationSeconds 不是 600。</span><span lang="en">The standard toleration is not 600 seconds.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">監視や検知の間隔と退避猶予は別です。</span><span lang="zh-CN">故障检测与驱逐宽限期是两个概念。</span><span lang="en">Node failure detection and eviction grace are separate.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">通常の Pod は unreachable の NoExecute taint を既定で 300 秒許容します。</span><span lang="zh-CN">普通 Pod 默认容忍 unreachable 的 NoExecute 污点 300 秒。</span><span lang="en">Ordinary Pods get a default 300-second toleration for the unreachable NoExecute taint.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">明示的な短い toleration なら可能ですが、既定値とは異なります。</span><span lang="zh-CN">可显式配置更短时间，但不是默认值。</span><span lang="en">A shorter explicit toleration is possible, but is not the default.</span></span></li>
+        </ol>
+        <p class="refs"><span lang="ja">参考資料</span><span lang="zh-CN">参考资料</span><span lang="en">References</span> <a href="https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/">Taints and Tolerations</a></p>
+        </div>
+      </details>
+    </article>
+    <article id="q31" aria-labelledby="stem31">
+      <header class="question"><span class="index">31</span><h2 id="stem31"><span lang="ja">etcd に保存される Kubernetes Secret の data フィールドで、標準の変換は何ですか。</span><span lang="zh-CN">存储在 etcd 的 Kubernetes Secret，其 data 字段使用哪种标准编码？</span><span lang="en">In a Kubernetes cluster, Secrets are stored in etcd. What is the default transformation applied to the data of a data Secret before it is stored?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">AES-256 暗号化</span><span lang="zh-CN">AES-256 加密</span><span lang="en">AES-256 encryption</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">Gzip 圧縮</span><span lang="zh-CN">Gzip 压缩</span><span lang="en">Gzip compression</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">Base64 エンコード</span><span lang="zh-CN">Base64 编码</span><span lang="en">Base64 encoding</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">UTF-16 エンコード</span><span lang="zh-CN">UTF-16 编码</span><span lang="en">UTF-16 encoding</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>C</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">保存時暗号化は別に設定する必要があります。</span><span lang="zh-CN">静态加密需要额外配置。</span><span lang="en">Encryption at rest must be configured separately.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">Secret の data に指定する形式は圧縮ではありません。</span><span lang="zh-CN">Secret 的 data 字段不使用压缩格式。</span><span lang="en">Compression is not the data-field format.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">API 表現では Base64 を使います。可逆な表現で、機密性は与えません。</span><span lang="zh-CN">API 表示采用 Base64，此编码可逆，不提供保密性。</span><span lang="en">Secret data is Base64-encoded in the API representation. That does not encrypt it.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">文字エンコードを UTF-16 に変換する仕組みではありません。</span><span lang="zh-CN">这里不执行 UTF-16 字符转码。</span><span lang="en">Secret data is not converted to UTF-16.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q32" aria-labelledby="stem32">
+      <header class="question"><span class="index">32</span><h2 id="stem32"><span lang="ja">デプロイ後の ImagePullBackOff で、原因を切り分ける最初の確認として適切なのはどれですか。</span><span lang="zh-CN">部署后 Pod 出现 ImagePullBackOff，最初应检查什么？</span><span lang="en">A Kubernetes pod is experiencing ImagePullBackOff errors after a deployment. What should be the initial step to diagnose the root cause?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">ノードからレジストリーへの接続を検査する</span><span lang="zh-CN">检查节点连接仓库的能力</span><span lang="en">Check network connectivity to the container registry from the node</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">Pod のイメージ名とタグの誤りを確認する</span><span lang="zh-CN">检查 Pod 规格的镜像名和标签是否错误</span><span lang="en">Inspect the image name and tag in the pod specification for errors</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">イメージ取得時間を延ばすためリソース上限を増やす</span><span lang="zh-CN">提高 Pod 资源限制以延长拉取时间</span><span lang="en">Increase the resource limits for the pod to allow more time for image pulling</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">影響ノードのコンテナランタイムを再起動する</span><span lang="zh-CN">重启受影响节点上的运行时</span><span lang="en">Restart the container runtime on the affected worker nodes</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">イベントが DNS やタイムアウトを示せば確認します。</span><span lang="zh-CN">事件提示 DNS 或超时时再查连通性。</span><span lang="en">Check connectivity if events point to DNS or timeout failures.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">まず kubectl describe pod の Events とイメージ名・タグを確認します。</span><span lang="zh-CN">先查看 kubectl describe pod 的 Events，并核对镜像名称与标签。</span><span lang="en">Start with Pod events and verify the image reference and tag.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">コンテナの CPU やメモリー制限は取得タイムアウトを指定しません。</span><span lang="zh-CN">CPU 和内存限制不用于配置拉取超时。</span><span lang="en">Container limits do not set image pull timeouts.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">ノード上の他の処理に影響があり、初手には適しません。</span><span lang="zh-CN">会影响节点其他工作，不适合作为第一步。</span><span lang="en">Restarting the runtime is disruptive and premature.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q33" aria-labelledby="stem33">
+      <header class="question"><span class="index">33</span><h2 id="stem33"><span lang="ja">機密情報を格納する新しい Kubernetes リソースの作成コマンドはどれですか。</span><span lang="zh-CN">用哪个命令新建存放机密信息的 Kubernetes 资源？</span><span lang="en">Which kubectl command is used to generate a new Kubernetes resource for storing confidential information?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">kubectl create configmap</span><span lang="zh-CN">kubectl create configmap</span><span lang="en">kubectl create configmap</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">kubectl create token</span><span lang="zh-CN">kubectl create token</span><span lang="en">kubectl create token</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">kubectl base64 secret</span><span lang="zh-CN">kubectl base64 secret</span><span lang="en">kubectl base64 secret</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">kubectl create secret</span><span lang="zh-CN">kubectl create secret</span><span lang="en">kubectl create secret</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>D</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">ConfigMap は非機密の構成データ向けです。</span><span lang="zh-CN">ConfigMap 用于非敏感配置。</span><span lang="en">ConfigMap stores non-sensitive configuration.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">トークンを要求する操作です。</span><span lang="zh-CN">用于申请服务账号令牌。</span><span lang="en">create token requests a service account token.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">kubectl base64 という標準コマンドはありません。</span><span lang="zh-CN">没有标准的 kubectl base64 命令。</span><span lang="en">kubectl base64 is not a standard command.</span></span></li>
+          <li class="correct"><span class="letter">D</span><span><span lang="ja">Secret を作成します。</span><span lang="zh-CN">创建 Secret。</span><span lang="en">create secret creates a Secret object.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q34" aria-labelledby="stem34">
+      <header class="question"><span class="index">34</span><h2 id="stem34"><span lang="ja">manifest.yaml を適用してクラスター上のリソースを作成または更新するコマンドはどれですか。</span><span lang="zh-CN">哪个 kubectl 命令能利用 manifest.yaml 创建或更新集群资源？</span><span lang="en">Which kubectl command would you use to apply the configurations from a manifest.yaml file to create or update resources in a Kubernetes cluster?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">kubectl create -f manifest.yaml</span><span lang="zh-CN">kubectl create -f manifest.yaml</span><span lang="en">kubectl create -f manifest.yaml</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">kubectl apply -f manifest.yaml</span><span lang="zh-CN">kubectl apply -f manifest.yaml</span><span lang="en">kubectl apply -f manifest.yaml</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">kubectl set -f manifest.yaml</span><span lang="zh-CN">kubectl set -f manifest.yaml</span><span lang="en">kubectl set -f manifest.yaml</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">kubectl init -f manifest.yaml</span><span lang="zh-CN">kubectl init -f manifest.yaml</span><span lang="en">kubectl init -f manifest.yaml</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">既存オブジェクトの更新には使えません。</span><span lang="zh-CN">已有同名对象时无法用于更新。</span><span lang="en">create does not update objects that already exist.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">宣言された構成で新規作成または更新します。</span><span lang="zh-CN">按照声明式配置新建或更新对象。</span><span lang="en">apply creates or updates resources declaratively.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">set は image など個別の変更用サブコマンドを必要とします。</span><span lang="zh-CN">set 需要 image 等具体的修改子命令。</span><span lang="en">set requires a subcommand for a particular field, such as image.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">kubectl init は標準サブコマンドではありません。</span><span lang="zh-CN">kubectl 没有标准 init 子命令。</span><span lang="en">kubectl init is not a standard subcommand.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q35" aria-labelledby="stem35">
+      <header class="question"><span class="index">35</span><h2 id="stem35"><span lang="ja">KEDA はどのようにイベント駆動の自動スケーリングを実現し、そのためにどの CRD のリソースを使いますか。</span><span lang="zh-CN">KEDA 如何实现事件驱动扩缩容，使用哪种自定义资源？</span><span lang="en">How does KEDA enable event-driven autoscaling in Kubernetes, and what custom resource does it utilise for this purpose?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">NodeScaler でノード状態を管理する</span><span lang="zh-CN">用 NodeScaler 管理节点健康</span><span lang="en">By managing node health, using NodeScaler</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">StorageScaler でストレージ需要を処理する</span><span lang="zh-CN">用 StorageScaler 响应存储需求</span><span lang="en">By handling storage demands, using StorageScaler</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">ScaledObject で外部メトリクスに基づきアプリを増減する</span><span lang="zh-CN">用 ScaledObject 根据外部指标扩缩应用</span><span lang="en">By scaling applications based on external metrics, using ScaledObjects</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">PerformanceScaler でクラスター性能を監視する</span><span lang="zh-CN">用 PerformanceScaler 监控集群性能</span><span lang="en">By monitoring cluster performance, using PerformanceScaler</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>C</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">KEDA の対象はイベントに応じたワークロードのスケールです。</span><span lang="zh-CN">KEDA 用于按事件扩缩工作负载。</span><span lang="en">KEDA scales workloads in response to events.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">その名称の標準 KEDA リソースはありません。</span><span lang="zh-CN">KEDA 没有该标准资源。</span><span lang="en">StorageScaler is not a standard KEDA resource.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">ScaledObject が対象とイベントトリガーを結び付けます。</span><span lang="zh-CN">ScaledObject 关联扩缩目标与事件触发器。</span><span lang="en">A ScaledObject links a scaling target to its triggers.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">クラスター性能監視の汎用リソースではありません。</span><span lang="zh-CN">不存在此通用集群性能监控资源。</span><span lang="en">PerformanceScaler is not a standard KEDA resource.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q36" aria-labelledby="stem36">
+      <header class="question"><span class="index">36</span><h2 id="stem36"><span lang="ja">web-app Pod 内の nginx と app-logger のうち、app-logger のログだけを取得するコマンドはどれですか。</span><span lang="zh-CN">在包含 nginx 和 app-logger 的 web-app Pod 中，哪个命令只获取 app-logger 的日志？</span><span lang="en">In a multi-container Pod named 'web-app' with containers 'nginx' and 'app-logger', which kubectl command retrieves logs exclusively from the 'app-logger' container?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">kubectl logs web-app --target app-logger</span><span lang="zh-CN">kubectl logs web-app --target app-logger</span><span lang="en">kubectl logs web-app --target app-logger</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">kubectl logs web-app --container app-logger</span><span lang="zh-CN">kubectl logs web-app --container app-logger</span><span lang="en">kubectl logs web-app --container app-logger</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">kubectl logs web-app --pod-container nginx</span><span lang="zh-CN">kubectl logs web-app --pod-container nginx</span><span lang="en">kubectl logs web-app --pod-container nginx</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">kubectl logs web-app --component app-logger</span><span lang="zh-CN">kubectl logs web-app --component app-logger</span><span lang="en">kubectl logs web-app --component app-logger</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">--target は kubectl logs のコンテナ指定オプションではありません。</span><span lang="zh-CN">--target 不是 logs 的容器指定参数。</span><span lang="en">--target is not a logs container selector.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">--container または -c でログ対象を指定します。</span><span lang="zh-CN">--container 或 -c 指定目标容器。</span><span lang="en">--container or -c selects the desired container.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">フラグ名が無効で、コンテナ名も nginx を指定しています。</span><span lang="zh-CN">参数无效，且指定的是 nginx。</span><span lang="en">The flag is invalid and the name selects nginx.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">--component ではコンテナを指定できません。</span><span lang="zh-CN">--component 不是选择容器的参数。</span><span lang="en">--component is not a supported container flag.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q37" aria-labelledby="stem37">
+      <header class="question"><span class="index">37</span><h2 id="stem37"><span lang="ja">HPA がアプリケーションのカスタムメトリクスに基づいて動作するために必要なコンポーネントはどれですか。</span><span lang="zh-CN">若让 HPA 按自定义应用指标扩缩副本，需要配置哪些组件？</span><span lang="en">Which Kubernetes components must be configured to allow HorizontalPodAutoscaler to scale pods based on custom application metrics?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">kube-scheduler とメトリクス保存用の etcd</span><span lang="zh-CN">kube-scheduler 和用于保存指标的 etcd</span><span lang="en">kube-scheduler and etcd for metric storage</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">kube-controller-manager と Custom Metrics API</span><span lang="zh-CN">kube-controller-manager 与自定义指标 API</span><span lang="en">kube-controller-manager with custom metrics API</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">Prometheus サーバーと prometheus-adapter</span><span lang="zh-CN">Prometheus 服务与 prometheus-adapter</span><span lang="en">Prometheus server with prometheus-adapter</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">cAdvisor と統合した kubelet</span><span lang="zh-CN">集成 cAdvisor 的 kubelet</span><span lang="en">kubelet integrated with cAdvisor for pod metrics</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">スケジューラーと etcd はカスタムメトリクスを提供しません。</span><span lang="zh-CN">调度器和 etcd 不负责提供自定义指标。</span><span lang="en">Neither supplies application custom metrics to the HPA.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">HPA コントローラーが、登録された custom.metrics.k8s.io API から値を取得します。</span><span lang="zh-CN">HPA 控制器从集群注册的 custom.metrics.k8s.io API 读取指标。</span><span lang="en">The HPA controller reads the registered custom.metrics.k8s.io API.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">代表的なメトリクス提供実装です。Prometheus 自体は必須ではありません。</span><span lang="zh-CN">这是常见实现，但并非必须使用 Prometheus。</span><span lang="en">This is a common implementation of the API. Prometheus is not mandatory.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">CPU などの標準リソース指標には役立ちますが、アプリ指標とは別です。</span><span lang="zh-CN">可提供 CPU 等资源指标，与应用自定义指标不同。</span><span lang="en">This provides resource measurements, not arbitrary app metrics.</span></span></li>
+        </ol>
+        <p class="refs"><span lang="ja">参考資料</span><span lang="zh-CN">参考资料</span><span lang="en">References</span> <a href="https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/">Horizontal Pod Autoscaling</a></p>
+        </div>
+      </details>
+    </article>
+    <article id="q38" aria-labelledby="stem38">
+      <header class="question"><span class="index">38</span><h2 id="stem38"><span lang="ja">kubectl apply でリソース状態を追跡する際に、どのような制約がありますか。</span><span lang="zh-CN">使用 kubectl apply 跟踪资源状态时，可能遇到什么局限？</span><span lang="en">When using kubectl apply in Kubernetes, what is a potential drawback related to tracking the state of resources?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">apply は常に完全に追跡する</span><span lang="zh-CN">apply 始终能够完整跟踪</span><span lang="en">kubectl apply always ensures perfect tracking, so no drawbacks are associated</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">マニフェストから外したリソースは追跡されず、意図せず削除されることがある</span><span lang="zh-CN">从清单删除的资源可能追踪不到并被意外删除</span><span lang="en">If you remove resources from the applied manifest, kubectl apply may not track them and can inadvertently delete those resources</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">追跡は正確だが CRD には使えない</span><span lang="zh-CN">能准确跟踪但不支持 CRD</span><span lang="en">kubectl apply tracks resources accurately, but it doesn't work with custom resource definitions (CRDS)</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">バージョン依存なので追跡は信頼できない</span><span lang="zh-CN">追踪随版本而变，无法依赖</span><span lang="en">The tracking behavior of kubectl apply depends on the Kubernetes version and cannot be relied upon</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span><span lang="ja">下の解説を参照</span><span lang="zh-CN">见下方解析</span><span lang="en">See explanation below</span></span></p>
+        <p class="note"><span lang="ja">正確な選択肢なし。入力からリソース全体を消しても、通常の apply では既存オブジェクトがクラスターに残ります。</span><span lang="zh-CN">没有完全正确的选项。从清单移除整个资源后，普通 apply 通常不会删除集群里的对象。</span><span lang="en">No option is fully correct. Plain apply leaves a live object in place when its entire definition is omitted.</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">通常の apply には、以前の入力全体を一覧管理する完全なインベントリはありません。</span><span lang="zh-CN">普通 apply 不维护曾经提交的全部对象清单。</span><span lang="en">Plain apply is not a complete inventory of every object previously submitted.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">同一オブジェクト内のフィールド削除とは別の話です。リソース全体の削除には普通 prune や delete が必要です。</span><span lang="zh-CN">这不同于移除同一对象中的字段。删除整个资源通常需要 prune 或 delete。</span><span lang="en">Removing an entire object differs from removing its fields. Object deletion normally requires prune or delete.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">CRD や、CRD によるカスタムリソースにも apply を使えます。</span><span lang="zh-CN">apply 支持 CRD 和自定义资源。</span><span lang="en">apply supports CRDs and custom resources.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">フィールドの管理方法は選択モードに左右されますが、この説明は具体的な制約を示しません。</span><span lang="zh-CN">字段管理与应用模式有关，该说法没有描述具体局限。</span><span lang="en">Field ownership varies by apply mode. The statement gives no concrete limitation.</span></span></li>
+        </ol>
+        <p class="refs"><span lang="ja">参考資料</span><span lang="zh-CN">参考资料</span><span lang="en">References</span> <a href="https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/">Declarative Management</a></p>
+        </div>
+      </details>
+    </article>
+    <article id="q39" aria-labelledby="stem39">
+      <header class="question"><span class="index">39</span><h2 id="stem39"><span lang="ja">Kubernetes のコントロールプレーンに含まれるコンポーネントはどれですか。</span><span lang="zh-CN">哪个组件属于 Kubernetes 控制平面？</span><span lang="en">Which of the following is a component of the Kubernetes Control Plane?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">Helm</span><span lang="zh-CN">Helm</span><span lang="en">Helm</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">kube-proxy</span><span lang="zh-CN">kube-proxy</span><span lang="en">kube Proxy</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">クラウドコントローラーマネージャー</span><span lang="zh-CN">云控制器管理器</span><span lang="en">Cloud-controller-manager</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">コンテナランタイム</span><span lang="zh-CN">容器运行时</span><span lang="en">Container Runtime</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>C</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">アプリケーションのパッケージ管理ツールです。</span><span lang="zh-CN">应用包管理工具。</span><span lang="en">Helm is a package manager.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">通常はノード側のネットワークコンポーネントです。</span><span lang="zh-CN">通常是节点侧网络组件。</span><span lang="en">kube-proxy is a node networking component.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">クラウド API と Kubernetes を結ぶ、任意のコントロールプレーンコンポーネントです。</span><span lang="zh-CN">是连接云 API 的可选控制平面组件。</span><span lang="en">The optional cloud-controller-manager integrates with cloud APIs.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">ノード上でコンテナを実行します。</span><span lang="zh-CN">在节点上执行容器。</span><span lang="en">The runtime executes containers on nodes.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q40" aria-labelledby="stem40">
+      <header class="question"><span class="index">40</span><h2 id="stem40"><span lang="ja">Kubernetes における Helm とは何ですか。</span><span lang="zh-CN">Kubernetes 中的 Helm 是什么？</span><span lang="en">What is Helm in the context of Kubernetes?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">Kubernetes リソースの可視化ツール</span><span lang="zh-CN">Kubernetes 资源可视化工具</span><span lang="en">A visualization tool for Kubernetes resources</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">コンテナの性能監視基盤</span><span lang="zh-CN">容器性能监控方案</span><span lang="en">A performance monitoring solution for containers</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">アプリのデプロイを簡略化するパッケージマネージャー</span><span lang="zh-CN">简化 Kubernetes 应用部署的包管理器</span><span lang="en">A package manager that simplifies deployment of applications in Kubernetes</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">クラスターの NetworkPolicy エディター</span><span lang="zh-CN">Kubernetes 网络策略编辑器</span><span lang="en">A network policy editor for Kubernetes clusters</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>C</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">可視化にはダッシュボードなどを使います。</span><span lang="zh-CN">可视化一般使用仪表盘等工具。</span><span lang="en">Dashboards provide visualization.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">性能監視はメトリクス基盤などが担当します。</span><span lang="zh-CN">性能监控可通过指标系统实现。</span><span lang="en">Monitoring systems collect performance metrics.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">Chart をパッケージ化し、インストールや更新を管理します。</span><span lang="zh-CN">通过 Chart 打包应用，并管理安装和升级。</span><span lang="en">Helm packages applications as charts and manages releases.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">Chart に NetworkPolicy を含めることはできます。</span><span lang="zh-CN">Chart 可包含 NetworkPolicy 对象，但这只是资源之一。</span><span lang="en">A chart can include NetworkPolicy as one of many resource kinds.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q41" aria-labelledby="stem41">
+      <header class="question"><span class="index">41</span><h2 id="stem41"><span lang="ja">Kubernetes の実行環境の階層を外側から内側へ並べるとどれですか。</span><span lang="zh-CN">从外层到内层，Kubernetes 执行环境的正确层级是什么？</span><span lang="en">Which of the following represents the correct hierarchical workflow of components in a Kubernetes environment?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">ノード、クラスター、Pod、コンテナ</span><span lang="zh-CN">节点、集群、Pod、容器</span><span lang="en">Nodes, Clusters, Pods, Containers</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">Pod、コンテナ、ノード、クラスター</span><span lang="zh-CN">Pod、容器、节点、集群</span><span lang="en">Pods, Containers, Nodes, Clusters</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">クラスター、ノード、Pod、コンテナ</span><span lang="zh-CN">集群、节点、Pod、容器</span><span lang="en">Clusters, Nodes, Pods, Containers</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">コンテナ、Pod、ノード、クラスター</span><span lang="zh-CN">容器、Pod、节点、集群</span><span lang="en">Containers, Pods, Nodes, Clusters</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>C</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">クラスターの中にノードがあります。</span><span lang="zh-CN">节点属于集群。</span><span lang="en">Nodes are members of clusters.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">Pod とコンテナは先に外側のクラスターとノードで囲まれます。</span><span lang="zh-CN">Pod 和容器位于集群与节点内部。</span><span lang="en">Clusters and nodes are the enclosing levels.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">クラスター中のノードで Pod が動き、Pod 内にコンテナがあります。</span><span lang="zh-CN">集群含节点，节点运行 Pod，Pod 包含容器。</span><span lang="en">A cluster contains nodes, which run Pods containing containers.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">これは内側から外側へ向かう順序です。</span><span lang="zh-CN">这是从内到外的顺序。</span><span lang="en">This is the inverse order, inner to outer.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q42" aria-labelledby="stem42">
+      <header class="question"><span class="index">42</span><h2 id="stem42"><span lang="ja">クラスターから Helm リリースを削除するコマンドはどれですか。</span><span lang="zh-CN">哪个 Helm 命令从集群移除 release？</span><span lang="en">In Helm, which command is utilized for removing a release from the cluster?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">helm uninstall &lt;release&gt;</span><span lang="zh-CN">helm uninstall &lt;release&gt;</span><span lang="en">helm uninstall &lt;release&gt;</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">helm purge &lt;release&gt;</span><span lang="zh-CN">helm purge &lt;release&gt;</span><span lang="en">helm purge &lt;release&gt;</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">helm delete &lt;release&gt;</span><span lang="zh-CN">helm delete &lt;release&gt;</span><span lang="en">helm delete &lt;release&gt;</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">helm destroy &lt;release&gt;</span><span lang="zh-CN">helm destroy &lt;release&gt;</span><span lang="en">helm destroy &lt;release&gt;</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A / C</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">Helm 3 の正式な削除コマンドです。</span><span lang="zh-CN">它是 Helm 3 的标准卸载命令。</span><span lang="en">uninstall is the canonical Helm 3 removal command.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">独立した helm purge サブコマンドはありません。</span><span lang="zh-CN">没有独立的 helm purge 子命令。</span><span lang="en">helm purge is not a standalone command.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">Helm 3 では delete は uninstall のエイリアスのため、この選択肢も動作します。</span><span lang="zh-CN">在 Helm 3 中，delete 是 uninstall 的别名，实际也能执行。</span><span lang="en">In Helm 3, delete is an alias of uninstall, so this also works.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">helm destroy は標準のサブコマンドではありません。</span><span lang="zh-CN">没有标准的 helm destroy 子命令。</span><span lang="en">helm destroy is not a standard command.</span></span></li>
+        </ol>
+        <p class="refs"><span lang="ja">参考資料</span><span lang="zh-CN">参考资料</span><span lang="en">References</span> <a href="https://helm.sh/docs/helm/helm_uninstall/">helm uninstall</a></p>
+        </div>
+      </details>
+    </article>
+    <article id="q43" aria-labelledby="stem43">
+      <header class="question"><span class="index">43</span><h2 id="stem43"><span lang="ja">オブジェクトの識別において、ラベルとセレクターはどう関係しますか。</span><span lang="zh-CN">识别对象时，Kubernetes 标签与选择器是什么关系？</span><span lang="en">In Kubernetes, how do labels and selectors relate to each other when identifying objects?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">ラベルとセレクターは同じメタデータ項目で各オブジェクトに保存される</span><span lang="zh-CN">标签与选择器是保存在各对象上的相同元数据</span><span lang="en">Labels and selectors are identical metadata fields stored on each object</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">ラベルが NetworkPolicy を定義し、セレクターは Service のみが使う</span><span lang="zh-CN">标签定义网络策略，选择器仅用于 Service</span><span lang="en">Labels define network policies, while selectors are only used by Services</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">ラベルはキーと値のタグ、セレクターはそれを照合してオブジェクトを選ぶ条件</span><span lang="zh-CN">标签是对象的键值标记，选择器是按标签匹配对象的查询</span><span lang="en">Labels are key-value tags on objects, and selectors are queries that match objects based on those labels</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">ラベルはノード専用、セレクターは Pod 専用</span><span lang="zh-CN">标签仅应用于节点，选择器仅应用于 Pod</span><span lang="en">Labels are applied only to nodes, while selectors are applied only to pods</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>C</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">ラベルは属性で、セレクターは選択式です。</span><span lang="zh-CN">标签是属性，选择器是筛选条件。</span><span lang="en">Labels are attributes, and selectors are matching expressions.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">Deployment や NetworkPolicy などもセレクターを使います。</span><span lang="zh-CN">Deployment、NetworkPolicy 等也使用选择器。</span><span lang="en">Deployments, NetworkPolicies, and other resources use selectors too.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">ラベルの集合に条件を適用して対象を選びます。</span><span lang="zh-CN">对标签集合应用条件以筛选目标对象。</span><span lang="en">A selector tests object labels to find matching objects.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">ノードや Pod 以外のリソースにもラベルを付与できます。</span><span lang="zh-CN">标签可用于节点、Pod 之外的资源。</span><span lang="en">Labels apply to many resources besides nodes and Pods.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q44" aria-labelledby="stem44">
+      <header class="question"><span class="index">44</span><h2 id="stem44"><span lang="ja">NetworkPolicy の policyTypes が指定する通信方向はどれですか。</span><span lang="zh-CN">NetworkPolicy 的 policyTypes 支持哪两种流量方向？</span><span lang="en">In Kubernetes NetworkPolicies, which pair of directions does the PolicyTypes field explicitly support for rule enforcement?</span><small class="source-tag"><span lang="ja">原文の表記 Oral</span><span lang="zh-CN">原稿标记 Oral</span><span lang="en">Source label: Oral</span></small></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">HTTP と HTTPS</span><span lang="zh-CN">HTTP 和 HTTPS</span><span lang="en">http and https</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">Node と Pod</span><span lang="zh-CN">节点与 Pod</span><span lang="en">node and pod</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">受信と送信</span><span lang="zh-CN">入站和出站</span><span lang="en">ingress and egress</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">内部と外部</span><span lang="zh-CN">内部和外部</span><span lang="en">internal and external</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>C</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">アプリケーション層のプロトコルです。</span><span lang="zh-CN">它们是应用层协议。</span><span lang="en">HTTP and HTTPS are application protocols.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">対象のリソース種別で、方向ではありません。</span><span lang="zh-CN">这是资源类别，不是流量方向。</span><span lang="en">Node and Pod are resource types.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">有効な値は Ingress と Egress です。</span><span lang="zh-CN">有效值是 Ingress 和 Egress。</span><span lang="en">The valid values are Ingress and Egress.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">通信相手の場所を示し、API の方向値にはなりません。</span><span lang="zh-CN">描述通信对端位置，不是此字段的取值。</span><span lang="en">These describe peer location, not policy directions.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q45" aria-labelledby="stem45">
+      <header class="question"><span class="index">45</span><h2 id="stem45"><span lang="ja">取引アプリの Pod を tier: high-performance ラベルのノードだけで動かす最も直接的な方法はどれですか。</span><span lang="zh-CN">金融公司需要将交易应用 Pod 完全限制在 tier: high-performance 节点，最直接的方法是什么？</span><span lang="en">A financial services firm needs to run its trading application Pods exclusively on nodes labeled with 'tier: high-performance'. What is the most direct method to enforce this requirement?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">Pod テンプレートの nodeSelector で tier: high-performance を選ぶ</span><span lang="zh-CN">在 Pod 模板的 nodeSelector 中选择 tier: high-performance</span><span lang="en">Use nodeSelector in the Pod template with the label 'tier: high-performance'</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">NetworkPolicy で高性能ノードへの通信を制限する</span><span lang="zh-CN">用 NetworkPolicy 将流量限制到高性能节点</span><span lang="en">Implement a NetworkPolicy to restrict traffic to high-performance nodes</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">StatefulSet で安定したノードに配置する</span><span lang="zh-CN">用 StatefulSet 把 Pod 放在稳定节点</span><span lang="en">Use a StatefulSet to ensure Pods are placed on stable nodes</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">ノード性能に基づいて HPA を設定する</span><span lang="zh-CN">根据节点性能指标配置 HPA</span><span lang="en">Configure a HorizontalPodAutoscaler to scale based on node performance metrics</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">ラベルに厳密一致するノードを候補にします。</span><span lang="zh-CN">只有精确匹配标签的节点才可成为候选。</span><span lang="en">nodeSelector requires an exact label match.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">通信制御は配置先を変えません。</span><span lang="zh-CN">流量控制不会改变调度位置。</span><span lang="en">Traffic rules do not constrain placement.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">安定するのは Pod の識別子で、特定のノードではありません。</span><span lang="zh-CN">稳定的是 Pod 标识，而不是放置节点。</span><span lang="en">StatefulSet provides stable Pod identities, not fixed nodes.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">HPA はレプリカ数を調整します。</span><span lang="zh-CN">HPA 调整副本数。</span><span lang="en">HPA changes replica counts.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q46" aria-labelledby="stem46">
+      <header class="question"><span class="index">46</span><h2 id="stem46"><span lang="ja">Kubernetes の CNI と NetworkPolicy はどのような関係ですか。</span><span lang="zh-CN">Kubernetes 的 CNI 与网络策略是什么关系？</span><span lang="en">How does the Container Network Interface (CNI) in Kubernetes relate to Network Policies?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">CNI 実装が NetworkPolicy の規則を適用する</span><span lang="zh-CN">CNI 实现负责执行 NetworkPolicy 规则</span><span lang="en">The CNI is responsible for implementing the rules defined in Network Policies</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">NetworkPolicy が CNI プラグインを設定する</span><span lang="zh-CN">NetworkPolicy 用于配置 CNI 插件本身</span><span lang="en">Network Policies are used to configure the CNI plugins</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">CNI を使うと NetworkPolicy が不要になる</span><span lang="zh-CN">使用 CNI 后不需要 NetworkPolicy</span><span lang="en">The CNI replaces the need for Network Policies in Kubernetes</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">NetworkPolicy は CNI と独立にストレージ通信を管理する</span><span lang="zh-CN">NetworkPolicy 独立于 CNI 管理存储网络</span><span lang="en">Network Policies manage storage networking, independent of CNI</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">ポリシー対応のネットワークプラグインが規則をデータプレーンに実装します。</span><span lang="zh-CN">支持策略的网络插件在数据平面实现规则。</span><span lang="en">A plugin with NetworkPolicy support enforces the rules in the dataplane.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">NetworkPolicy は許可条件の宣言です。</span><span lang="zh-CN">NetworkPolicy 声明通信许可条件。</span><span lang="en">NetworkPolicy declares allowed traffic rather than plugin configuration.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">ネットワーク接続の提供と通信制御は別の機能です。</span><span lang="zh-CN">提供网络连接与实施流量限制是两项功能。</span><span lang="en">Basic connectivity and traffic enforcement are separate capabilities.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">NetworkPolicy は Pod のネットワーク通信に適用されます。</span><span lang="zh-CN">NetworkPolicy 作用于 Pod 网络流量。</span><span lang="en">NetworkPolicy governs Pod traffic generally.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q47" aria-labelledby="stem47">
+      <header class="question"><span class="index">47</span><h2 id="stem47"><span lang="ja">Pod Security Standards を制限が最も緩い順に並べるとどれですか。</span><span lang="zh-CN">Pod 安全标准从最宽松到最严格如何排列？</span><span lang="en">In the context of Kubernetes Pod Security Standards, which sequence progresses from the lowest to highest security enforcement?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">Privileged, Baseline, Restricted</span><span lang="zh-CN">Privileged, Baseline, Restricted</span><span lang="en">Privileged, Baseline, Restricted</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">Restricted, Privileged, Baseline</span><span lang="zh-CN">Restricted, Privileged, Baseline</span><span lang="en">Restricted, Privileged, Baseline</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">Baseline, Restricted, Privileged</span><span lang="zh-CN">Baseline, Restricted, Privileged</span><span lang="en">Baseline, Restricted, Privileged</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">Restricted, Baseline, Privileged</span><span lang="zh-CN">Restricted, Baseline, Privileged</span><span lang="en">Restricted, Baseline, Privileged</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">Privileged、Baseline、Restricted の順に制限が強くなります。</span><span lang="zh-CN">限制按 Privileged、Baseline、Restricted 依次增强。</span><span lang="en">Restrictions increase from Privileged through Baseline to Restricted.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">最も厳しい Restricted を最初に置いています。</span><span lang="zh-CN">把最严格的 Restricted 放到了开头。</span><span lang="en">Restricted is the strictest tier.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">最も緩い Privileged を最後に置いています。</span><span lang="zh-CN">把最宽松的 Privileged 放到了最后。</span><span lang="en">Privileged is the least restrictive tier.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">厳しい順に並べています。</span><span lang="zh-CN">这是由严到松。</span><span lang="en">This orders the levels from strictest to least restrictive.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q48" aria-labelledby="stem48">
+      <header class="question"><span class="index">48</span><h2 id="stem48"><span lang="ja">独自のリソース型を宣言し、Kubernetes API に追加する仕組みは何ですか。</span><span lang="zh-CN">哪种扩展机制允许开发者声明自己的资源类型并将其加入 Kubernetes API？</span><span lang="en">In Kubernetes, which API extension mechanism allows developers to define and use their own, custom resource types, effectively extending the Kubernetes API?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">API 集約レイヤー</span><span lang="zh-CN">API 聚合层</span><span lang="en">API Aggregation Layer</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">カスタムリソース定義 (CRD)</span><span lang="zh-CN">自定义资源定义（CRD）</span><span lang="en">CustomResource Definition (CRD)</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">拡張 API リソース</span><span lang="zh-CN">扩展 API 资源</span><span lang="en">ExtendedAPIResource</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">Kubernetes リソース拡張 (KRE)</span><span lang="zh-CN">Kubernetes 资源扩展（KRE）</span><span lang="en">Kubernetes Resource Extension (KRE)</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">別の API サーバーを登録する方法で、この設問は型の宣言機構を指します。</span><span lang="zh-CN">聚合层可接入独立 API 服务器，本题聚焦声明式的资源类型。</span><span lang="en">Aggregation registers a separate API server. The question targets declarative resource types.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">CRD でグループ、型、バージョン、スキーマなどを宣言します。</span><span lang="zh-CN">用 CRD 声明组、类型、版本和模式等。</span><span lang="en">A CRD declares the group, kind, versions, and schema.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">拡張 API リソースを宣言する標準オブジェクト名ではありません。</span><span lang="zh-CN">这不是声明自定义类型的标准对象名称。</span><span lang="en">ExtendedAPIResource is not the standard declaration object.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">KRE という標準機構はありません。</span><span lang="zh-CN">没有名为 KRE 的标准机制。</span><span lang="en">KRE is not a Kubernetes extension mechanism.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q49" aria-labelledby="stem49">
+      <header class="question"><span class="index">49</span><h2 id="stem49"><span lang="ja">SecurityContext と、PSP や Kyverno などのセキュリティポリシーは、範囲や目的がどう異なりますか。</span><span lang="zh-CN">在作用范围和关注点方面，SecurityContext 与 PSP、Kyverno 等安全策略有什么区别？</span><span lang="en">In Kubernetes security, what differentiates Security Contexts from Security Policies (Like PodSecurityPolicies or Kyverno) in terms of their scope and focus?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">SecurityContext はランタイム設定、ポリシーはコントロールプレーンで強制する</span><span lang="zh-CN">SecurityContext 作用于容器运行时配置，策略在控制平面层面实施</span><span lang="en">Security Contexts operate at the container runtime level, while Security Policies work at the cluster control plane level.</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">ポリシーはコンテナ個別、SecurityContext は Pod 全体に適用する</span><span lang="zh-CN">策略面向单容器，SecurityContext 面向整个 Pod</span><span lang="en">Security Policies are designed for individual containers, whereas Security Contexts apply to entire pods.</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">SecurityContext はポリシーより細かなネットワーク制御を提供する</span><span lang="zh-CN">SecurityContext 对网络策略的控制更细</span><span lang="en">Security Contexts provide more fine-grained control over network policies compared to Security Policies.</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">ポリシーはリソース制限が中心で、SecurityContext は Pod のアクセス制御を扱う</span><span lang="zh-CN">策略主要管资源限额，SecurityContext 负责 Pod 级访问控制</span><span lang="en">Security Policies primarily focus on container resource limits, while Security Contexts handle pod-level access control.</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">SecurityContext は実行設定で、アドミッションポリシーは API で配置条件を強制します。</span><span lang="zh-CN">SecurityContext 声明运行配置，准入策略在 API 层强制约束。</span><span lang="en">A SecurityContext sets execution parameters. Admission policies enforce constraints at the API layer.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">SecurityContext は Pod とコンテナ両方のレベルに定義できます。</span><span lang="zh-CN">SecurityContext 可在 Pod 或容器级定义。</span><span lang="en">Security contexts can be set at Pod and container scope.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">ネットワーク許可には NetworkPolicy を使います。</span><span lang="zh-CN">网络流量许可使用 NetworkPolicy。</span><span lang="en">NetworkPolicy controls network permissions.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">リソース要求・上限と UID、capability などの実行設定は別です。</span><span lang="zh-CN">资源请求/限制与 UID、capability 等运行设置是不同概念。</span><span lang="en">Resource limits are separate from execution settings such as UID and capabilities.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q50" aria-labelledby="stem50">
+      <header class="question"><span class="index">50</span><h2 id="stem50"><span lang="ja">クラウドにおける CloudEvents とは何ですか。</span><span lang="zh-CN">云计算中的 CloudEvents 是什么？</span><span lang="en">What are CloudEvents in the context of cloud computing?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">クラウド事業者のバーチャルイベント運営サービス</span><span lang="zh-CN">云厂商提供的虚拟活动运营服务</span><span lang="en">A service provided by cloud providers for managing virtual events</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">イベントデータを共通形式で記述する仕様</span><span lang="zh-CN">用共同格式描述事件数据的规范</span><span lang="en">A set of standards for describing event data in a common way</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">イベント駆動アプリ専用のクラウドストレージ</span><span lang="zh-CN">事件驱动应用的云存储方案</span><span lang="en">Cloud-based storage solutions for event-driven applications</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">クラウド間の通信用ネットワークプロトコル</span><span lang="zh-CN">云之间通信的网络协议</span><span lang="en">Network protocols used for inter-cloud communication</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">会議などのイベント管理サービスではありません。</span><span lang="zh-CN">它并非管理虚拟会议等活动的服务。</span><span lang="en">It does not refer to managing virtual meetings.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">イベントの ID、発生元、型などの属性を標準化します。</span><span lang="zh-CN">标准化事件 ID、来源、类型等属性。</span><span lang="en">CloudEvents standardizes event attributes such as ID, source, and type.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">イベントデータの保存先を規定しません。</span><span lang="zh-CN">规范不要求特定事件存储后端。</span><span lang="en">The specification does not prescribe storage.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">HTTP などへのマッピングはありますが、独自通信プロトコルではありません。</span><span lang="zh-CN">它可映射到 HTTP 等协议，本身不等于专有网络协议。</span><span lang="en">It defines bindings for transports such as HTTP rather than a new transport protocol.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q51" aria-labelledby="stem51">
+      <header class="question"><span class="index">51</span><h2 id="stem51"><span lang="ja">機密性のないキーと値の設定データを保持する Kubernetes API リソースはどれですか。</span><span lang="zh-CN">哪个 Kubernetes API 资源专门存储非敏感键值配置？</span><span lang="en">In Kubernetes, which API resource is designed for storing non-sensitive key-value configuration data?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">ConfigMap</span><span lang="zh-CN">ConfigMap</span><span lang="en">ConfigMap</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">PersistentVolume</span><span lang="zh-CN">PersistentVolume</span><span lang="en">PersistentVolume</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">ラベル</span><span lang="zh-CN">标签</span><span lang="en">Label</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">Secret</span><span lang="zh-CN">Secret</span><span lang="en">Secret</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">環境変数やファイルでアプリに設定を渡せます。</span><span lang="zh-CN">可通过环境变量或文件向应用传递配置。</span><span lang="en">A ConfigMap supplies configuration through environment variables or files.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">永続ボリュームの容量と接続情報を扱います。</span><span lang="zh-CN">用于描述持久卷存储。</span><span lang="en">A PV represents a persistent storage volume.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">分類や選択用のメタデータです。</span><span lang="zh-CN">它是分类和筛选元数据。</span><span lang="en">Labels are selection metadata.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">機密データを扱う型です。</span><span lang="zh-CN">用于存放敏感数据。</span><span lang="en">A Secret is intended for sensitive values.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q52" aria-labelledby="stem52">
+      <header class="question"><span class="index">52</span><h2 id="stem52"><span lang="ja">StatefulSet の各 Pod の DNS 名を安定させるために使う追加リソースはどれですか。</span><span lang="zh-CN">为了给 StatefulSet 管理的各 Pod 提供稳定 DNS 名，需要哪种资源？</span><span lang="en">To achieve consistent DNS naming for pods managed by a StatefulSet in Kubernetes, what additional Kubernetes resource should you use?</span><small class="source-tag"><span lang="ja">原文の表記 Oral</span><span lang="zh-CN">原稿标记 Oral</span><span lang="en">Source label: Oral</span></small></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">ConfigMap</span><span lang="zh-CN">ConfigMap</span><span lang="en">ConfigMap</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">Ingress コントローラー</span><span lang="zh-CN">Ingress 控制器</span><span lang="en">Ingress Controller</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">ヘッドレス Service</span><span lang="zh-CN">无头 Service</span><span lang="en">Headless Service</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">HPA</span><span lang="zh-CN">HPA</span><span lang="en">Horizontal Pod Autoscaler</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>C</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">設定データを渡します。</span><span lang="zh-CN">用于传递配置。</span><span lang="en">A ConfigMap supplies configuration.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">外部 HTTP(S) ルーティングを構成します。</span><span lang="zh-CN">提供外部 HTTP(S) 路由。</span><span lang="en">An Ingress controller handles HTTP(S) routing.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">ヘッドレス Service を serviceName で参照すると安定した Pod 用 DNS 名を提供できます。</span><span lang="zh-CN">在 serviceName 引用无头 Service，为各 Pod 提供稳定 DNS 名。</span><span lang="en">Reference a headless Service via serviceName for stable per-Pod names.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">レプリカ数を調整します。</span><span lang="zh-CN">调整副本数量。</span><span lang="en">HPA adjusts replica counts.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q53" aria-labelledby="stem53">
+      <header class="question"><span class="index">53</span><h2 id="stem53"><span lang="ja">システムの信頼性を保つため、SRE が通常担当する作業はどれですか。</span><span lang="zh-CN">为保障系统可靠性，哪项通常属于 SRE 的工作？</span><span lang="en">As a Site Reliability Engineer (SRE), which task would typically fall under your purview, especially in the context of ensuring system reliability?</span><small class="source-tag"><span lang="ja">原文の表記 Oral</span><span lang="zh-CN">原稿标记 Oral</span><span lang="en">Source label: Oral</span></small></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">クラウド基盤のネットワークトポロジー設定</span><span lang="zh-CN">配置云基础设施的网络拓扑</span><span lang="en">Configuring network topology for cloud infrastructure</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">監視のしきい値とアラートの実装・調整</span><span lang="zh-CN">实现和优化系统监控阈值与告警</span><span lang="en">Implementing and fine-tuning thresholds and alerts for monitoring system health</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">クラウドネイティブアプリの画面開発</span><span lang="zh-CN">开发云原生应用的前端界面</span><span lang="en">Developing frontend interfaces for cloud-native applications</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">製品開発のための市場調査</span><span lang="zh-CN">开展产品开发市场调研</span><span lang="en">Conducting market research to inform product development</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">主にネットワークエンジニアリングです。</span><span lang="zh-CN">主要属于网络工程。</span><span lang="en">This is primarily network engineering.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">サービス健全性を観測し、対応が必要な異常を通知します。</span><span lang="zh-CN">观测服务健康并告警需要处置的异常。</span><span lang="en">SRE uses monitoring and actionable alerts to manage reliability.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">主にアプリケーション開発です。</span><span lang="zh-CN">主要属于应用开发。</span><span lang="en">This is application development.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">主にプロダクト企画・調査です。</span><span lang="zh-CN">主要属于产品研究。</span><span lang="en">This is product research.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q54" aria-labelledby="stem54">
+      <header class="question"><span class="index">54</span><h2 id="stem54"><span lang="ja">Kubernetes クラスターを Git リポジトリと継続的に同期できるクラウドネイティブツールの組み合わせはどれですか。</span><span lang="zh-CN">哪组云原生工具能自动将 Kubernetes 集群与 Git 仓库持续同步？</span><span lang="en">Which cloud-native tools enable Kubernetes clusters to be automatically synchronised with Git repositories?</span><small class="source-tag"><span lang="ja">原文の表記 Oral</span><span lang="zh-CN">原稿标记 Oral</span><span lang="en">Source label: Oral</span></small></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">Jenkins X &amp; Ansible</span><span lang="zh-CN">Jenkins X &amp; Ansible</span><span lang="en">Jenkins X &amp; Ansible</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">Helm &amp; Git</span><span lang="zh-CN">Helm &amp; Git</span><span lang="en">Helm &amp; Git</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">Argo CD &amp; Flux</span><span lang="zh-CN">Argo CD &amp; Flux</span><span lang="en">Argo CD &amp; Flux</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">Istio &amp; Cilium</span><span lang="zh-CN">Istio &amp; Cilium</span><span lang="en">Istio &amp; Cilium</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>C</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">デリバリーや構成自動化に使えますが、典型的な二つの GitOps コントローラーではありません。</span><span lang="zh-CN">可用于交付和配置自动化，但这组不是两个典型 GitOps 协调器。</span><span lang="en">These support delivery and automation, but are not the canonical pair of GitOps reconcilers.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">Helm はパッケージ化、Git はバージョン管理を担います。</span><span lang="zh-CN">Helm 用于打包，Git 用于版本控制。</span><span lang="en">Helm packages apps and Git versions source.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">どちらも Git などの望ましい状態とクラスターを継続的に調整します。</span><span lang="zh-CN">二者都能让集群持续协调到 Git 等来源声明的期望状态。</span><span lang="en">Both continuously reconcile cluster state with a declared source of truth.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">主にサービスメッシュやネットワーク機能を提供します。</span><span lang="zh-CN">主要提供服务网格或网络功能。</span><span lang="en">Istio and Cilium focus on networking and service mesh.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q55" aria-labelledby="stem55">
+      <header class="question"><span class="index">55</span><h2 id="stem55"><span lang="ja">Kubernetes の Ingress のトラフィックルーティングについて正しい記述はどれですか。</span><span lang="zh-CN">关于 Ingress 的流量路由，哪项正确？</span><span lang="en">Which statement is true about Ingress in Kubernetes in relation to the routing of traffic?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">URL のパスだけで転送する</span><span lang="zh-CN">仅按 URL 路径转发</span><span lang="en">Ingress can only route traffic based on the URL path</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">TLS 終端はできない</span><span lang="zh-CN">不能终止 TLS</span><span lang="en">Ingress is incapable of providing TLS termination</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">外部の HTTP/HTTPS をクラスター内の Service に振り分ける</span><span lang="zh-CN">将外部 HTTP 和 HTTPS 流量路由到集群内服务</span><span lang="en">Ingress routes external HTTP and HTTPS traffic to services within the cluster</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">主にクラスター内部の通信に使う</span><span lang="zh-CN">主要用于集群内部通信</span><span lang="en">Ingress is primarily used for internal cluster communications</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>C</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">ホスト名でも振り分けできます。</span><span lang="zh-CN">也可按主机名路由。</span><span lang="en">Ingress can match hostnames as well as paths.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">Ingress コントローラーは TLS 終端を構成できます。</span><span lang="zh-CN">Ingress 控制器可配置 TLS 终止。</span><span lang="en">An Ingress controller can implement TLS termination.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">HTTP(S) の外部入口とバックエンド振り分けを定義します。</span><span lang="zh-CN">定义对外 HTTP(S) 入口及其后端路由。</span><span lang="en">Ingress defines external HTTP(S) routing to backends.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">内部通信は通常 Service の内部アドレスなどを使います。</span><span lang="zh-CN">集群内部常用 Service 内部地址直连。</span><span lang="en">Internal workloads typically use internal Service addresses.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q56" aria-labelledby="stem56">
+      <header class="question"><span class="index">56</span><h2 id="stem56"><span lang="ja">Kubernetes の初期 Namespace はどれですか。</span><span lang="zh-CN">标准 Kubernetes 安装会创建哪组初始命名空间？</span><span lang="en">What are the default namespaces in a Kubernetes installation?</span><small class="source-tag"><span lang="ja">原文の表記 Oral</span><span lang="zh-CN">原稿标记 Oral</span><span lang="en">Source label: Oral</span></small></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">default, kube-system, kube-public, kube-node-lease</span><span lang="zh-CN">default, kube-system, kube-public, kube-node-lease</span><span lang="en">default, kube-system, kube-public, kube-node-lease</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">default, kube-system, kube-node, kube-config</span><span lang="zh-CN">default, kube-system, kube-node, kube-config</span><span lang="en">default, kube-system, kube-node, kube-config</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">kube-system, kube-public, kube-services, kube-node-lease</span><span lang="zh-CN">kube-system, kube-public, kube-services, kube-node-lease</span><span lang="en">kube-system, kube-public, kube-services, kube-node-lease</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">default, kube-controller, kube-scheduler, kube-node-lease</span><span lang="zh-CN">default, kube-controller, kube-scheduler, kube-node-lease</span><span lang="en">default, kube-controller, kube-scheduler, kube-node-lease</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">標準構成の四つの Namespace です。</span><span lang="zh-CN">这是标准安装的四个初始命名空间。</span><span lang="en">These are the four standard initial namespaces.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">kube-node と kube-config は初期 Namespace ではありません。</span><span lang="zh-CN">kube-node 与 kube-config 不是初始命名空间。</span><span lang="en">kube-node and kube-config are not standard initial namespaces.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">kube-services は初期 Namespace ではなく、default が欠けています。</span><span lang="zh-CN">kube-services 不是初始空间，且缺少 default。</span><span lang="en">kube-services is not initial and default is missing.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">kube-controller と kube-scheduler は初期 Namespace 名ではありません。</span><span lang="zh-CN">kube-controller 和 kube-scheduler 不是初始命名空间。</span><span lang="en">kube-controller and kube-scheduler are not initial namespace names.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q57" aria-labelledby="stem57">
+      <header class="question"><span class="index">57</span><h2 id="stem57"><span lang="ja">kubectl port-forward pod/my-app 8080:80 の実行時、ローカルと Pod の通信を中継する仕組みはどれですか。</span><span lang="zh-CN">运行 kubectl port-forward pod/my-app 8080:80 时，什么机制在本地电脑和 Pod 间转发流量？</span><span lang="en">When executing 'kubectl port-forward pod/my-app 8080:80', which mechanism handles the traffic routing between your local machine and the pod?</span><small class="source-tag"><span lang="ja">原文の表記 Oral</span><span lang="zh-CN">原稿标记 Oral</span><span lang="en">Source label: Oral</span></small></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">Kubernetes API サーバーを経由する直接の TCP トンネル</span><span lang="zh-CN">经 Kubernetes API 服务器建立的 TCP 隧道</span><span lang="en">Direct TCP tunnel via the Kubernetes API server</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">ポート 8080 に動的に作成される ClusterIP Service</span><span lang="zh-CN">动态创建在 8080 端口的 ClusterIP Service</span><span lang="en">ClusterIP service dynamically created on port 8080</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">localhost を Pod IP に対応付ける Ingress コントローラー</span><span lang="zh-CN">把 localhost 映射到 Pod IP 的 Ingress 控制器</span><span lang="en">Ingress controller mapping localhost to pod IP</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">ワーカーノード間でリクエストを中継する DaemonSet</span><span lang="zh-CN">通过工作节点代理请求的 DaemonSet</span><span lang="en">DaemonSet proxying requests through worker nodes</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">kubectl は API の portforward サブリソースを通して Pod ポートに TCP を転送します。</span><span lang="zh-CN">kubectl 通过 API 的 portforward 子资源将 TCP 转发至 Pod 端口。</span><span lang="en">kubectl forwards TCP via the API’s portforward subresource to the Pod port.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">この操作は Service オブジェクトを作成しません。</span><span lang="zh-CN">该操作不会创建 Service。</span><span lang="en">Port forwarding creates no Service object.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">Ingress のルーティング規則は必要ありません。</span><span lang="zh-CN">不需要 Ingress 路由规则。</span><span lang="en">No Ingress controller participates in this forwarding request.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">追加の DaemonSet を作成しません。</span><span lang="zh-CN">不需要额外 DaemonSet。</span><span lang="en">No DaemonSet is created.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q58" aria-labelledby="stem58">
+      <header class="question"><span class="index">58</span><h2 id="stem58"><span lang="ja">Pod の定義どおりにコンテナが動作するようノードで管理するコンポーネントはどれですか。</span><span lang="zh-CN">哪个节点组件负责保证容器按 Pod 定义运行？</span><span lang="en">In the context of Kubernetes, which component on a node is responsible for running containers as specified in the Pod definitions?</span><small class="source-tag"><span lang="ja">原文の表記 Oral</span><span lang="zh-CN">原稿标记 Oral</span><span lang="en">Source label: Oral</span></small></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">スケジューラー</span><span lang="zh-CN">调度器</span><span lang="en">It was the Scheduler</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">Kubelet</span><span lang="zh-CN">Kubelet</span><span lang="en">Kubelet</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">コンテナランタイム</span><span lang="zh-CN">容器运行时</span><span lang="en">Container Runtime</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">API サーバー</span><span lang="zh-CN">API 服务器</span><span lang="en">API Server</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>B</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">Pod の割り当て先を選びます。</span><span lang="zh-CN">选择 Pod 的放置节点。</span><span lang="en">The scheduler chooses where a Pod runs.</span></span></li>
+          <li class="correct"><span class="letter">B</span><span><span lang="ja">Pod の定義を読み取り、ランタイムに起動と停止を指示します。</span><span lang="zh-CN">读取 Pod 定义并指挥运行时启停容器。</span><span lang="en">The kubelet interprets the Pod spec and instructs the runtime.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">実際にコンテナを起動する点では正しいですが、Pod の望ましい状態を管理するのは kubelet です。</span><span lang="zh-CN">运行时直接启动容器，按 Pod 规格协调的是 kubelet。</span><span lang="en">The runtime executes containers directly. The kubelet reconciles them to the Pod spec.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">API リクエストを処理します。</span><span lang="zh-CN">处理 API 请求。</span><span lang="en">The API server handles API requests.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q59" aria-labelledby="stem59">
+      <header class="question"><span class="index">59</span><h2 id="stem59"><span lang="ja">コンテナ化されたアプリの共有リソースをまとめる基本的な実行単位はどれですか。</span><span lang="zh-CN">哪个是封装容器应用共享资源的基本执行单元？</span><span lang="en">In Kubernetes, which entity acts as the basic executable unit that encapsulates shared resources for containerized applications?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">複数のワーカーノードを調整するクラスター</span><span lang="zh-CN">协调多个工作节点的集群</span><span lang="en">A cluster coordinating multiple worker machines</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">アクセス制御のためリソースを分ける Namespace</span><span lang="zh-CN">为访问控制划分资源的命名空间</span><span lang="en">A namespace segmenting resources for access control</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">安定したネットワーク接続を提供する Service</span><span lang="zh-CN">提供稳定网络访问的 Service</span><span lang="en">A service providing stable network access</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">ネットワークとストレージを共有する一つ以上のコンテナを含む Pod</span><span lang="zh-CN">拥有共享存储和网络、包含一个或多个容器的 Pod</span><span lang="en">A pod hosting one or more containers with common storage and networking</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>D</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">クラスターはノードなどを包含するインフラ全体です。</span><span lang="zh-CN">集群是包含节点的整体基础设施。</span><span lang="en">A cluster is the whole environment, including its nodes.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">Namespace は API オブジェクトの論理スコープです。</span><span lang="zh-CN">命名空间是 API 对象的逻辑范围。</span><span lang="en">A namespace is a logical scope for API objects.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">Service はネットワークエンドポイントを提供します。</span><span lang="zh-CN">Service 提供网络访问端点。</span><span lang="en">A Service provides a stable network endpoint.</span></span></li>
+          <li class="correct"><span class="letter">D</span><span><span lang="ja">Pod は Kubernetes が配置する基本単位で、ネットワークやボリュームを共有できます。</span><span lang="zh-CN">Pod 是 Kubernetes 的基本调度单元，可共享网络和卷。</span><span lang="en">The Pod is the basic scheduling unit and provides shared networking and volumes.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q60" aria-labelledby="stem60">
+      <header class="question"><span class="index">60</span><h2 id="stem60"><span lang="ja">稼働中のコンテナが応答不能になったとき、自動再起動の判断に使うプローブはどれですか。</span><span lang="zh-CN">容器运行中失去响应时，哪种探针用于触发自动重启？</span><span lang="en">In Kubernetes, which probe is specifically used to automatically restart a container if it becomes unresponsive during operation?</span><small class="source-tag"><span lang="ja">原文の表記 Oral</span><span lang="zh-CN">原稿标记 Oral</span><span lang="en">Source label: Oral</span></small></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">liveness プローブ</span><span lang="zh-CN">存活探针</span><span lang="en">liveness Probe</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">readiness プローブ</span><span lang="zh-CN">就绪探针</span><span lang="en">readiness Probe</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">startup プローブ</span><span lang="zh-CN">启动探针</span><span lang="en">startupProbe</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">ResourceQuota</span><span lang="zh-CN">资源配额</span><span lang="en">resourceQuota</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">失敗がしきい値に達すると kubelet がコンテナを再起動します。</span><span lang="zh-CN">失败达到阈值后，kubelet 会按策略处理容器重启。</span><span lang="en">Liveness failures trigger a container restart after the threshold is reached.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">Service の転送先に含めるかを判定します。</span><span lang="zh-CN">决定是否让 Service 向它转发流量。</span><span lang="en">Readiness determines eligibility for Service traffic.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">起動時に他のプローブを待たせます。起動失敗時は再起動し得ます。</span><span lang="zh-CN">启动期间暂缓其他探针，启动探针失败也可能触发重启。</span><span lang="en">Startup probes gate other probes during initialization and can restart failed starts.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">Namespace のリソース使用量の上限です。</span><span lang="zh-CN">用于限制命名空间资源用量。</span><span lang="en">ResourceQuota is a namespace resource cap.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q61" aria-labelledby="stem61">
+      <header class="question"><span class="index">61</span><h2 id="stem61"><span lang="ja">単一の Namespace で Role の権限を ServiceAccount などに結び付ける RBAC の仕組みはどれですか。</span><span lang="zh-CN">哪个 RBAC 机制把 Role 定义的权限绑定给单个命名空间中的主体，如服务账号？</span><span lang="en">Within a Kubernetes cluster, which RBAC mechanism is specifically designed to link a set of permissions (defined in a Role) to a particular subject (like a service account) in a single namespace?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">RoleBinding</span><span lang="zh-CN">RoleBinding</span><span lang="en">RoleBinding</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">ClusterRoleBinding</span><span lang="zh-CN">ClusterRoleBinding</span><span lang="en">Cluster RoleBinding</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">セキュリティポリシー</span><span lang="zh-CN">安全策略</span><span lang="en">Under Security Policy</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">ResourceQuota</span><span lang="zh-CN">ResourceQuota</span><span lang="en">Resource Quota</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">Role を参照して同じ Namespace 内の権限を付与します。</span><span lang="zh-CN">引用 Role，在绑定所在命名空间授权。</span><span lang="en">RoleBinding grants permissions within its namespace.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">ClusterRole を参照してクラスター全体の範囲で付与します。</span><span lang="zh-CN">引用 ClusterRole，在集群范围授权。</span><span lang="en">ClusterRoleBinding grants a ClusterRole at cluster scope.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">認可のバインディングを表すリソースではありません。</span><span lang="zh-CN">此名称不是 RBAC 权限绑定资源。</span><span lang="en">This is not an RBAC binding resource.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">リソース消費量などを制限します。</span><span lang="zh-CN">用于限制资源使用量。</span><span lang="en">ResourceQuota limits resource consumption.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q62" aria-labelledby="stem62">
+      <header class="question"><span class="index">62</span><h2 id="stem62"><span lang="ja">environment: production のラベルがあるノードにのみ Pod を配置するための正しい構成はどれですか。</span><span lang="zh-CN">哪个 Pod 配置可以保证只调度到标签为 environment: production 的节点？</span><span lang="en">To schedule a pod only on nodes labeled with 'environment: production', which pod spec configuration is correct?</span><small class="source-tag"><span lang="ja">原文の表記 Oral</span><span lang="zh-CN">原稿标记 Oral</span><span lang="en">Source label: Oral</span></small></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">spec の nodeSelector に environment: production を追加する</span><span lang="zh-CN">在 spec 的 nodeSelector 中添加 environment: production</span><span lang="en">Add a nodeSelector field under spec with environment: production</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">metadata の nodeSelector に environment: production を追加する</span><span lang="zh-CN">在 metadata 的 nodeSelector 中添加 environment: production</span><span lang="en">Add a nodeSelector field under metadata with environment: production</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">environment=production の taint に toleration を追加する</span><span lang="zh-CN">为 environment=production 污点添加容忍</span><span lang="en">Add a toleration for a taint with key 'environment' and value 'production'</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">Pod 自体に environment: production のラベルを付ける</span><span lang="zh-CN">给 Pod 自身添加 environment: production 标签</span><span lang="en">Add a label to the pod with environment: production</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>A</span></p>
+        <ol class="rationales">
+          <li class="correct"><span class="letter">A</span><span><span lang="ja">spec.nodeSelector が一致するノードに候補を限定します。</span><span lang="zh-CN">spec.nodeSelector 把候选限制为匹配的节点。</span><span lang="en">spec.nodeSelector filters nodes by label.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">nodeSelector は metadata ではなく spec のフィールドです。</span><span lang="zh-CN">nodeSelector 属于 spec。</span><span lang="en">nodeSelector is a Pod spec field, not a metadata field.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">toleration は特定ノードへの配置を強制しません。</span><span lang="zh-CN">容忍不会强制选中某类节点。</span><span lang="en">A toleration allows, but does not require, placement on a tainted node.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">Pod のラベルではノードを選択しません。</span><span lang="zh-CN">Pod 自身标签不负责筛选节点。</span><span lang="en">Pod labels do not select node labels.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+    <article id="q63" aria-labelledby="stem63">
+      <header class="question"><span class="index">63</span><h2 id="stem63"><span lang="ja">Kubernetes 向けで、シンプルさと使いやすさで知られるサービスメッシュ実装はどれですか。</span><span lang="zh-CN">哪个选项是专为 Kubernetes 设计、以简单易用著称的服务网格？</span><span lang="en">Which of these options is a Service Mesh implementation specifically designed for Kubernetes, known for its simplicity and ease of use?</span></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">Left</span><span lang="zh-CN">Left</span><span lang="en">Left</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">Helm</span><span lang="zh-CN">Helm</span><span lang="en">Helm</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">Kubernetes Dashboard</span><span lang="zh-CN">Kubernetes Dashboard</span><span lang="en">Kubernetes Dashboard</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">Knative</span><span lang="zh-CN">Knative</span><span lang="en">Knative</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span><span lang="ja">下の解説を参照</span><span lang="zh-CN">见下方解析</span><span lang="en">See explanation below</span></span></p>
+        <p class="note"><span lang="ja">原文の候補に正しいプロジェクト名がありません。Linkerd は設問の説明に該当します。</span><span lang="zh-CN">原文没有准确的项目名，Linkerd 符合题意。</span><span lang="en">No option gives the correct project name as written. Linkerd fits the description.</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">Left というメッシュは確認できません。想定される名称は Linkerd です。</span><span lang="zh-CN">Left 不是这里可识别的网格名称，题目很可能指 Linkerd。</span><span lang="en">Left does not identify a mesh here. The intended name is likely Linkerd.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">Helm はパッケージ管理ツールです。</span><span lang="zh-CN">Helm 是包管理工具。</span><span lang="en">Helm manages application packages.</span></span></li>
+          <li><span class="letter">C</span><span><span lang="ja">クラスター向けの管理 UI です。</span><span lang="zh-CN">它是集群管理界面。</span><span lang="en">Kubernetes Dashboard is a management UI.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">サーバーレス向けの Kubernetes プロジェクトです。</span><span lang="zh-CN">它是面向 Kubernetes 的无服务器项目。</span><span lang="en">Knative adds serverless capabilities.</span></span></li>
+        </ol>
+        <p class="refs"><span lang="ja">参考資料</span><span lang="zh-CN">参考资料</span><span lang="en">References</span> <a href="https://linkerd.io/">Linkerd</a></p>
+        </div>
+      </details>
+    </article>
+    <article id="q64" aria-labelledby="stem64">
+      <header class="question"><span class="index">64</span><h2 id="stem64"><span lang="ja">異なる時刻に実行する複数の CronJob でデータを共有するにはどうしますか。</span><span lang="zh-CN">不同时间运行的多个 CronJob 如何共享数据？</span><span lang="en">In Kubernetes, how would you enable data sharing between different cronjobs running at various times?</span><small class="source-tag"><span lang="ja">原文の表記 Oral</span><span lang="zh-CN">原稿标记 Oral</span><span lang="en">Source label: Oral</span></small></h2></header>
+      <ol class="choices">
+        <li><span class="letter">A</span><span><span lang="ja">ConfigMap</span><span lang="zh-CN">ConfigMap</span><span lang="en">ConfigMap</span></span></li>
+        <li><span class="letter">B</span><span><span lang="ja">Secret</span><span lang="zh-CN">Secret</span><span lang="en">Secret</span></span></li>
+        <li><span class="letter">C</span><span><span lang="ja">PersistentVolumeClaim (PVC)</span><span lang="zh-CN">PersistentVolumeClaim（PVC）</span><span lang="en">Persistent Volume Claim (PVC)</span></span></li>
+        <li><span class="letter">D</span><span><span lang="ja">Job コントローラー</span><span lang="zh-CN">Job 控制器</span><span lang="en">Job Controller</span></span></li>
+      </ol>
+      <details>
+        <summary><span lang="ja">解答と選択肢の解説</span><span lang="zh-CN">答案与逐项解析</span><span lang="en">Answer and option explanations</span></summary>
+        <div class="solution">
+        <p class="answer"><strong><span lang="ja">参考解答</span><span lang="zh-CN">参考答案</span><span lang="en">Reference answer</span></strong><span>C</span></p>
+        <ol class="rationales">
+          <li><span class="letter">A</span><span><span lang="ja">非機密設定の共有には使えますが、タスクの永続出力用ではありません。</span><span lang="zh-CN">可共享非敏感配置，但不是任务持久化输出的存储。</span><span lang="en">ConfigMaps share configuration rather than persistent job output.</span></span></li>
+          <li><span class="letter">B</span><span><span lang="ja">機密の入力値を渡すのに使います。</span><span lang="zh-CN">用于分发敏感输入值。</span><span lang="en">Secrets provide sensitive inputs.</span></span></li>
+          <li class="correct"><span class="letter">C</span><span><span lang="ja">各 Job の Pod で同じ PVC をマウントします。並行利用時はアクセスモードも確認します。</span><span lang="zh-CN">让各 Job 的 Pod 挂载同一个 PVC，并检查并行访问所需的访问模式。</span><span lang="en">Mount the same PVC in both jobs. Check access modes if workloads overlap.</span></span></li>
+          <li><span class="letter">D</span><span><span lang="ja">Job の実行状態を調整するコントローラーです。</span><span lang="zh-CN">该控制器维护 Job 执行状态。</span><span lang="en">The Job controller reconciles job execution.</span></span></li>
+        </ol>
+        </div>
+      </details>
+    </article>
+</main>
+<footer>
+  <p><span lang="ja">練習セット</span><span lang="zh-CN">练习套题</span><span lang="en">Practice sets</span></p>
+  <nav class="sets">
+    <a href="practice-1.html">01</a>
+    <a href="practice-2.html">02</a>
+    <a aria-current="page" href="practice-3.html">03</a>
+    <a href="practice-4.html">04</a>
+    <a href="practice-5.html">05</a>
+  </nav>
+  <p><a href="#top"><span lang="ja">先頭へ戻る</span><span lang="zh-CN">回到顶部</span><span lang="en">Back to top</span></a></p>
+</footer>
+<script>
+const root = document.documentElement;
+const buttons = [...document.querySelectorAll("[data-language]")];
+const titles = {ja:"KCNA 模擬問題", "zh-CN":"KCNA 模拟练习", en:"KCNA Practice"};
+const storageKey = "kcna-study-language";
+function setLanguage(lang) {
+  if (!Object.hasOwn(titles, lang)) return;
+  root.lang = lang;
+  root.dataset.lang = lang;
+  document.title = titles[lang] + " 03";
+  for (const button of buttons) {
+    button.setAttribute("aria-pressed", String(button.dataset.language === lang));
+  }
+  try { localStorage.setItem(storageKey, lang); } catch {}
+}
+try { setLanguage(localStorage.getItem(storageKey) || "ja"); } catch { setLanguage("ja"); }
+for (const button of buttons) {
+  button.addEventListener("click", () => setLanguage(button.dataset.language));
+}
+const jump = document.getElementById("jump");
+jump.addEventListener("change", () => { location.hash = jump.value; });
+window.addEventListener("hashchange", () => {
+  if (/^#q(?:[1-9]|[1-5][0-9]|6[0-4])$/.test(location.hash)) jump.value = location.hash.slice(1);
+});
+if (location.hash) window.dispatchEvent(new Event("hashchange"));
+</script>
+</body>
+</html>

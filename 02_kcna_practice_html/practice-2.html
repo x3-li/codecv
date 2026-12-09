@@ -45,9 +45,15 @@ summary{cursor:pointer;color:var(--accent);font-weight:700;padding:.7rem .1rem .
 .missing{color:var(--muted);font-style:italic}
 .refs{color:var(--muted);font-size:.91rem;margin:.3rem .5rem}
 footer{text-align:center;color:var(--muted);padding:0 1rem 2rem}
-.sets{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
-.sets [aria-current=page]{font-weight:700;color:var(--ink)}
-@media(max-width:380px){:root{scroll-padding-top:9rem}}
+.sets{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.45rem .7rem}
+.toolbar .sets{max-width:58rem;margin:auto;padding:.5rem 1rem .6rem;border-top:1px solid var(--line);justify-content:flex-start}
+.sets-label{font-size:.9rem;font-weight:700;color:var(--muted)}
+.set-links{display:flex;flex-wrap:wrap;gap:.3rem}
+.set-links a{display:grid;place-items:center;min-width:2.25rem;min-height:2.25rem;padding:.2rem .45rem;border:1px solid var(--line);border-radius:.45rem;text-decoration:none;font-variant-numeric:tabular-nums;font-weight:700}
+.set-links a:hover{background:var(--mint);border-color:var(--accent)}
+.set-links a[aria-current=page]{background:var(--accent);color:white;border-color:var(--accent)}
+@media(max-width:640px){:root{scroll-padding-top:9rem}}
+@media(max-width:380px){:root{scroll-padding-top:11rem}}
 @media print{.toolbar,footer{display:none}article{break-inside:avoid}.hero{padding:1rem;color:black;background:white}.hero p,.eyebrow{color:black}}
 </style>
 </head>
@@ -134,6 +140,16 @@ footer{text-align:center;color:var(--muted);padding:0 1rem 2rem}
       </select>
     </label>
   </div>
+  <nav class="sets" aria-labelledby="toolbar-sets">
+    <span class="sets-label" id="toolbar-sets"><span lang="ja">セット選択</span><span lang="zh-CN">切换套题</span><span lang="en">Switch set</span></span>
+    <div class="set-links">
+      <a href="practice-1.html">01</a>
+      <a aria-current="page" href="practice-2.html">02</a>
+      <a href="practice-3.html">03</a>
+      <a href="practice-4.html">04</a>
+      <a href="practice-5.html">05</a>
+    </div>
+  </nav>
 </div>
 <main>
     <article id="q1" aria-labelledby="stem1">
@@ -1490,13 +1506,15 @@ footer{text-align:center;color:var(--muted);padding:0 1rem 2rem}
     </article>
 </main>
 <footer>
-  <p><span lang="ja">練習セット</span><span lang="zh-CN">练习套题</span><span lang="en">Practice sets</span></p>
-  <nav class="sets">
-    <a href="practice-1.html">01</a>
-    <a aria-current="page" href="practice-2.html">02</a>
-    <a href="practice-3.html">03</a>
-    <a href="practice-4.html">04</a>
-    <a href="practice-5.html">05</a>
+  <nav class="sets" aria-labelledby="footer-sets">
+    <span class="sets-label" id="footer-sets"><span lang="ja">セット選択</span><span lang="zh-CN">切换套题</span><span lang="en">Switch set</span></span>
+    <div class="set-links">
+      <a href="practice-1.html">01</a>
+      <a aria-current="page" href="practice-2.html">02</a>
+      <a href="practice-3.html">03</a>
+      <a href="practice-4.html">04</a>
+      <a href="practice-5.html">05</a>
+    </div>
   </nav>
   <p><a href="#top"><span lang="ja">先頭へ戻る</span><span lang="zh-CN">回到顶部</span><span lang="en">Back to top</span></a></p>
 </footer>

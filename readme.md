@@ -1,2 +1,0 @@
-# codecv
-cv专用

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>贪吃蛇 · 小小街机</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#faf7ed;color:#173d33;font:16px system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(92vw,550px,calc(100svh - 220px));min-width:min(92vw,310px);padding:20px 0}
+header,.row,.brand,.scores,button{display:flex;align-items:center}
+header,.row{justify-content:space-between}
+header{margin-bottom:16px}
+.brand{gap:10px}
+h1{font-size:clamp(23px,4vw,32px);letter-spacing:1px;margin:0}
+small{display:block;font:bold 10px monospace;letter-spacing:2px;color:#587568}
+.scores{gap:18px;text-align:right;font-size:12px;font-weight:600}
+b{display:block;font: bold 25px monospace}
+.board{position:relative;border:9px solid #173d33;border-radius:22px;overflow:hidden;box-shadow:0 5px #102f27;aspect-ratio:1}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#message{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:white;background:#0e3229b8;font-size:27px;font-weight:bold;pointer-events:none}
+#message:empty{display:none}
+.row{gap:10px;margin-top:21px}
+button{justify-content:center;gap:9px;cursor:pointer;color:inherit;background:#fffdf6;border:2px solid #173d33;border-radius:14px;height:48px;min-width:48px;box-shadow:0 3px #173d33;font-family:inherit;font-size:16px;font-weight:700;touch-action:manipulation}
+button:hover{filter:brightness(.96)}
+button:active{transform:translateY(3px);box-shadow:none}
+button:focus-visible{outline:3px solid #ed8154;outline-offset:4px}
+#play{flex:1;background:#c5ef72}
+svg{display:block}
+p{text-align:center;color:#557066;font-size:13px;margin:19px 0 0}
+.touch{display:none}
+@media(pointer:coarse),(max-width:600px){.touch{display:block}.keys{display:none}}
+@media(max-width:390px){.scores{gap:10px}.brand{gap:5px}.brand svg{width:36px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+<rect width="48" height="48" rx="14" fill="#173d33"/>
+<path d="M11 34H29Q39 34 35 26Q33 23 27 23H19Q9 23 13 15Q15 12 22 12H28" fill="none" stroke="#c5ef72" stroke-width="7" stroke-linecap="round"/>
+<rect x="23" y="6" width="15" height="12" rx="6" fill="#c5ef72"/><circle cx="33" cy="10" r="1.7" fill="#173d33"/>
+</svg>
+<div><small>MINI ARCADE</small><h1>贪吃蛇</h1></div>
+</div>
+<div class="scores"><div>得分<b id="score">000</b></div><div>最高分<b id="best">000</b></div></div>
+</header>
+<div class="board">
+<canvas width="800" height="800" aria-label="贪吃蛇游戏区，吃苹果得分，避开墙壁和自己的身体"></canvas>
+<div id="message" role="status"></div>
+</div>
+<div class="row">
+<button id="play"><span id="symbol" aria-hidden="true">▶</span><span id="label">开始游戏</span></button>
+<button id="reset" title="重新开始" aria-label="重新开始"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
+<button id="sound" title="音效" aria-label="音效" aria-pressed="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M16 9q3 3 0 6M19 6q6 6 0 12"/></svg></button>
+</div>
+<p class="keys">方向键 / WASD 控制方向　·　空格暂停或继续</p>
+<p class="touch">在棋盘上滑动转向，吃到苹果得 10 分</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const size = 20, cell = canvas.width / size;
+let snake, food, dir, turns, score, state, timer, best = 0;
+let audio, sound = true;
+try { best = Number(localStorage.getItem('miniSnakeBest')) || 0 } catch {}
+
+function beep(freq) {
+  if (!sound || !window.AudioContext) return;
+  try {
+    audio ??= new AudioContext();
+    const tone = audio.createOscillator(), gain = audio.createGain();
+    tone.frequency.value = freq;
+    gain.gain.value = .07;
+    gain.gain.exponentialRampToValueAtTime(.001, audio.currentTime + .15);
+    tone.connect(gain).connect(audio.destination);
+    tone.start();
+    tone.stop(audio.currentTime + .16);
+  } catch {}
+}
+
+function updateScore() {
+  if (score > best) {
+    best = score;
+    try { localStorage.setItem('miniSnakeBest', best) } catch {}
+  }
+  $('score').textContent = String(score).padStart(3,'0');
+  $('best').textContent = String(best).padStart(3,'0');
+}
+
+function reset() {
+  snake = [[9,9],[8,9],[7,9],[6,9],[6,10],[6,11],[5,11],[4,11]];
+  dir = [1,0];
+  turns = [];
+  food = [14,9];
+  score = 0;
+  updateScore();
+  setState('ready');
+  draw();
+}
+
+function setState(next) {
+  clearTimeout(timer);
+  state = next;
+  $('message').textContent = ({paused:'已暂停',lost:'游戏结束 · '+score+' 分',won:'通关啦！'})[state] || '';
+  $('label').textContent = ({ready:'开始游戏',playing:'暂停游戏',paused:'继续游戏'})[state] || '再玩一次';
+  $('symbol').textContent = state === 'playing' ? 'Ⅱ' : '▶';
+  if (state === 'playing') schedule();
+}
+
+function schedule() {
+  timer = setTimeout(step, Math.max(75, 175 - score / 2));
+}
+
+function toggle() {
+  if (state === 'playing') return setState('paused');
+  if (state !== 'paused' && state !== 'ready') reset();
+  beep(440);
+  setState('playing');
+}
+
+function occupied(x,y,body = snake) {
+  return body.some(([a,b]) => a === x && b === y);
+}
+
+function step() {
+  if (turns.length) dir = turns.shift();
+  const x = snake[0][0] + dir[0], y = snake[0][1] + dir[1];
+  const eating = x === food[0] && y === food[1];
+  // 没吃苹果时，蛇尾会在这一步腾出位置。
+  if (x < 0 || x >= size || y < 0 || y >= size ||
+      occupied(x,y,eating ? snake : snake.slice(0,-1))) {
+    beep(120);
+    return setState('lost');
+  }
+  snake.unshift([x,y]);
+  if (!eating) snake.pop();
+  else {
+    score += 10;
+    updateScore();
+    beep(830);
+    const free = [];
+    for (let i=0; i<size; i++)
+      for (let j=0; j<size; j++)
+        if (!occupied(i,j)) free.push([i,j]);
+    food = free[Math.floor(Math.random()*free.length)];
+  }
+  draw();
+  if (!food) return setState('won');
+  schedule();
+}
+
+function dot(x,y,r,color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fill();
+}
+
+function draw() {
+  for (let y=0; y<size; y++) for (let x=0; x<size; x++) {
+    ctx.fillStyle = (x+y)%2 ? '#dceabf' : '#e6f1cb';
+    ctx.fillRect(x*cell,y*cell,cell,cell);
+  }
+  ctx.lineCap = ctx.lineJoin = 'round';
+  ctx.beginPath();
+  snake.forEach(([x,y]) => ctx.lineTo(x*cell+20,y*cell+20));
+  ctx.lineWidth = 34;
+  ctx.strokeStyle = '#22835b';
+  ctx.stroke();
+  for (const [x,y] of snake.slice(1)) dot(x*cell+20,y*cell+20,5,'#55aa70');
+  ctx.save();
+  ctx.translate(snake[0][0]*cell+20,snake[0][1]*cell+20);
+  ctx.rotate(Math.atan2(dir[1],dir[0]));
+  ctx.fillStyle = '#10563e';
+  ctx.beginPath();
+  ctx.roundRect(-21,-20,42,40,14);
+  ctx.fill();
+  for (const y of [-10,10]) {
+    dot(6,y,6.8,'white');
+    dot(8,y,3.8,'#122f28');
+  }
+  ctx.restore();
+  if (food) {
+    ctx.save();
+    ctx.translate(food[0]*cell+20,food[1]*cell+20);
+    ctx.fillStyle = '#257346';
+    ctx.beginPath();
+    ctx.ellipse(6,-16,9,4,-.6,0,Math.PI*2);
+    ctx.fill();
+    dot(-5,3,14,'#ed5141');
+    dot(5,3,14,'#ed5141');
+    dot(-8,-3,3.5,'#ffb59b');
+    ctx.restore();
+  }
+}
+
+function turn(x,y) {
+  if (state !== 'ready' && state !== 'playing') return;
+  const [dx,dy] = turns.at(-1) || dir;
+  if (x === -dx && y === -dy) return;
+  if (state === 'ready') toggle();
+  if (turns.length < 2 && (x !== dx || y !== dy)) turns.push([x,y]);
+}
+
+const keys = {arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],
+              arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const key = e.key.toLowerCase();
+  if (key !== ' ' && !Object.hasOwn(keys,key)) return;
+  e.preventDefault();
+  if (!e.repeat) key === ' ' ? toggle() : turn(...keys[key]);
+});
+let start;
+canvas.onpointerdown = e => {
+  canvas.setPointerCapture(e.pointerId);
+  start = [e.clientX,e.clientY];
+};
+canvas.onpointermove = e => {
+  if (!start) return;
+  const x = e.clientX-start[0], y = e.clientY-start[1];
+  if (Math.max(Math.abs(x),Math.abs(y)) < 16) return;
+  Math.abs(x)>Math.abs(y) ? turn(Math.sign(x),0) : turn(0,Math.sign(y));
+  start = [e.clientX,e.clientY];
+};
+canvas.onlostpointercapture = () => start = null;
+$('play').onclick = toggle;
+$('reset').onclick = () => { reset(); toggle() };
+$('sound').onclick = () => {
+  sound = !sound;
+  $('sound').setAttribute('aria-pressed',String(sound));
+  $('waves').setAttribute('d',sound ? 'M16 9q3 3 0 6M19 6q6 6 0 12' : 'M16 10l5 5m0-5-5 5');
+  beep(660);
+};
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && state === 'playing') setState('paused');
+});
+reset();
+</script>
+</body>
+</html>

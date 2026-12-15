@@ -1,9 +1,13 @@
+package com.nri.star.kronos.messagehandler.converter.logic;
+
 import java.util.HashMap;
+
+import com.nri.star.kronos.messagehandler.define.ConverterDefine;
 
 /**
  * 注文有効日（ExpireTime : Tag126）変換クラス
  */
-public class DateTimeConcat implements MessageConverter {
+public class DateTimeConcat implements IMessageConverter {
 
     /**
      * 注文有効日を編集する。

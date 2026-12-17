@@ -115,3 +115,4 @@ class UserIdMatchValueConverterTest {
         assertEquals(DATE, converter.doConvert(KEY, new String[] {"", DATE}));
     }
 }
+
